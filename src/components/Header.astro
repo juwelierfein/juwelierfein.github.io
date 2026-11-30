@@ -165,12 +165,16 @@
     .mobile-nav ul.nav-sub li a:hover {
       background: #faf7f2;
     }
+    .mobile-nav ul.nav-sub li.has-flyout > a {
+      display: flex;
+      align-items: center;
+    }
     .has-flyout > a::before {
       content: '';
-      float: left;
+      flex: 0 0 auto;
       width: 6px;
       height: 6px;
-      margin: 5px 12px 0 0;
+      margin: 0 12px 0 2px;
       border-left: 1.5px solid currentColor;
       border-bottom: 1.5px solid currentColor;
       transform: rotate(45deg);
