@@ -52,6 +52,19 @@
 
               <li><a href="/verlobungsring">Verlobungsringe</a></li>
 
+              <li class="has-sub">
+                <a class="sub-toggle" role="button" tabindex="0" aria-haspopup="true">Service<span class="sub-caret" aria-hidden="true"></span></a>
+                <ul class="nav-sub">
+                  <li class="nav-sub-item has-flyout">
+                    <a href="/produkte/ringe">Trauringe</a>
+                    <ul class="nav-flyout">
+                      <li><a href="/trauringe-ingelheim">Trauringe Ingelheim</a></li>
+                    </ul>
+                  </li>
+                  <li class="nav-sub-item"><a href="/verlobungsring">Verlobungsringe</a></li>
+                </ul>
+              </li>
+
               <li><a href="/kontakt">Kontakt</a></li>
 
           </ul>
@@ -62,3 +75,99 @@
       </div>
   </nav>
   
+
+<style>
+  .sub-toggle {
+    cursor: pointer;
+  }
+  .sub-caret {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    vertical-align: middle;
+    margin-top: -4px;
+    transform: rotate(45deg);
+  }
+  .nav-sub,
+  .nav-flyout {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 16px;
+    border-left: 1px solid #d8c29d;
+    margin-top: 0.5rem;
+  }
+  .mobile-nav ul.nav-sub li {
+    font-size: 16px;
+    padding-top: 0.6rem;
+  }
+
+  @media only screen and (min-width: 600px) {
+    .has-sub {
+      position: relative;
+    }
+    .mobile-nav ul li.has-sub:hover > .sub-toggle,
+    .mobile-nav ul li.has-sub:focus-within > .sub-toggle {
+      color: #d8c29d;
+    }
+    .nav-sub,
+    .nav-flyout {
+      position: absolute;
+      z-index: 50;
+      min-width: 220px;
+      margin: 0;
+      padding: 0.5rem 0;
+      border: 1px solid #efe6d6;
+      border-top: 2px solid #d8c29d;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+    .nav-sub {
+      top: 100%;
+      left: 0;
+    }
+    .nav-flyout {
+      top: -0.5rem;
+      left: 100%;
+    }
+    .has-sub:hover > .nav-sub,
+    .has-sub:focus-within > .nav-sub,
+    .has-flyout:hover > .nav-flyout,
+    .has-flyout:focus-within > .nav-flyout {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+    .mobile-nav ul.nav-sub li {
+      display: block;
+      position: relative;
+      padding: 0;
+    }
+    .mobile-nav ul.nav-sub li a {
+      display: block;
+      padding: 0.7rem 1.2rem;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+    .mobile-nav ul.nav-sub li a:hover {
+      background: #faf7f2;
+    }
+    .has-flyout > a::after {
+      content: '';
+      float: right;
+      width: 6px;
+      height: 6px;
+      margin: 5px 0 0 12px;
+      border-right: 1.5px solid currentColor;
+      border-top: 1.5px solid currentColor;
+      transform: rotate(45deg);
+    }
+  }
+</style>

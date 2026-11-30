@@ -1,0 +1,79 @@
+---
+// Häufige Fragen als aufklappbare Liste (details/summary) inkl. FAQPage-Schema für Google
+// items: [{ question, answer }] (answer: HTML erlaubt)
+const { heading = 'Häufige Fragen', items } = Astro.props;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({
+    '@type': 'Question',
+    name: i.question,
+    acceptedAnswer: { '@type': 'Answer', text: i.answer.replace(/<[^>]+>/g, '') },
+  })),
+};
+---
+<section class="faq">
+  <div class="faq-inner">
+    <h2>{heading}</h2>
+    {items.map((item) => (
+      <details>
+        <summary>{item.question}</summary>
+        <p set:html={item.answer} />
+      </details>
+    ))}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>
+
+<style>
+  .faq {
+    background: #faf7f2;
+    border-top: 1px solid #efe6d6;
+    border-bottom: 1px solid #efe6d6;
+    padding: 4rem 1.5rem;
+  }
+  .faq-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-top: 1.2rem;
+  }
+  h2::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  details {
+    border-bottom: 1px solid #e3d6bd;
+    padding: 1.1rem 0;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    font-family: Baskerville, serif;
+    font-size: 1.1rem;
+    padding-right: 2rem;
+    position: relative;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: -2px;
+    font-size: 1.5rem;
+    color: #d8c29d;
+    transition: transform 0.2s ease;
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  details p {
+    margin: 0.8rem 0 0;
+    line-height: 1.7;
+  }
+</style>
