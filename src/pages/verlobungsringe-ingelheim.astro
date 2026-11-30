@@ -1,0 +1,230 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RatingBadge from '../components/RatingBadge.astro';
+import RingSlider from '../components/RingSlider.astro';
+import SplitFeature from '../components/SplitFeature.astro';
+import FeatureCards from '../components/FeatureCards.astro';
+import TextColumns from '../components/TextColumns.astro';
+import SeoTextColumns from '../components/SeoTextColumns.astro';
+import Faq from '../components/Faq.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import Reviews from '../components/Reviews.astro';
+
+const steps = [
+  {
+    icon: 'angebot',
+    title: '1. Termin vereinbaren',
+    text: 'Reservieren Sie online oder telefonisch Ihren Beratungstermin, auf Wunsch ganz diskret.',
+  },
+  {
+    icon: 'diamant',
+    title: '2. Beratung',
+    text: 'Wir zeigen Ihnen Solitärringe, Diamanten und Fassungen und besprechen Ihr Budget.',
+  },
+  {
+    icon: 'fassung',
+    title: '3. Fertigung',
+    text: 'Ihr Antragsring wird nach Ihren Wünschen gefertigt. Die Lieferzeit nennen wir Ihnen bei der Beratung.',
+  },
+  {
+    icon: 'groesse',
+    title: '4. Abholung',
+    text: 'Sie holen Ihren Ring ab, fertig verpackt für den großen Moment.',
+  },
+];
+
+const regionText = `Ingelheim ist als Rotweinstadt und Ort der Kaiserpfalz Karls des Großen weit über Rheinhessen hinaus bekannt. Die Stadt bietet auch romantische Orte für einen Heiratsantrag: in den Weinbergen bei Sonnenuntergang, am Rheinufer in Frei-Weinheim oder in der historischen Altstadt. Den passenden Antragsring finden Sie bei uns ganz in der Nähe.<br><br>Zu uns kommen Paare aus allen Stadtteilen, aus Nieder-Ingelheim, Ober-Ingelheim, Frei-Weinheim, Großwinternheim, Heidesheim und Wackernheim. Auch aus dem Umland und dem Rhein-Main-Gebiet reisen Kunden an, etwa aus Gau-Algesheim, Budenheim, Schwabenheim, Mainz oder Wiesbaden.`;
+
+const diamondColumns = [
+  {
+    blocks: [
+      {
+        title: 'Der Diamant – das Herz Ihres Verlobungsrings',
+        paragraphs: [
+          'Bei einem Diamantring entscheiden die sogenannten 4C über Schönheit und Wert des Steins:',
+          `<ul>
+            <li><strong>Carat (Karat):</strong> das Gewicht des Diamanten. Beliebt sind Verlobungsringe mit Brillanten zwischen 0,20 und 1,00 ct.</li>
+            <li><strong>Cut (Schliff):</strong> bestimmt, wie stark der Stein funkelt. Der Brillantschliff ist der Klassiker. Oval-, Tropfen-, Prinzess- oder Smaragdschliff sind moderne Alternativen.</li>
+            <li><strong>Color (Farbe):</strong> von hochfeinem Weiß bis zu leicht getönten Steinen.</li>
+            <li><strong>Clarity (Reinheit):</strong> gibt an, wie viele natürliche Einschlüsse ein Diamant hat.</li>
+          </ul>`,
+          'Zu größeren Steinen erhalten Sie ein Zertifikat, zum Beispiel von GIA, HRD oder IGI. Auf Wunsch zeigen wir Ihnen auch im Labor gezüchtete Diamanten oder farbige Edelsteine wie Saphir und Rubin. Ein Rubin passt besonders gut zur Rotweinstadt Ingelheim.',
+        ],
+      },
+    ],
+  },
+  {
+    blocks: [
+      {
+        title: 'Fassung und Material – so wird Ihr Diamantring einzigartig',
+        paragraphs: [
+          'Die Fassung hält den Stein und prägt den Stil Ihres Rings. Die Krappenfassung lässt viel Licht an den Brillanten und bringt ihn besonders zum Funkeln. Die Zargenfassung umschließt den Stein und schützt ihn im Alltag. Beim Halo-Ring umrahmen kleine Diamanten den Hauptstein, ein Memoire-Ring ist rundum mit Steinen besetzt.',
+          'Beim Material haben Sie die Wahl:',
+          `<ul>
+            <li><strong>Weißgold:</strong> der beliebteste Rahmen für Diamanten, modern und elegant.</li>
+            <li><strong>Gelbgold:</strong> warm und klassisch, in 585 oder 750 Gold.</li>
+            <li><strong>Roségold:</strong> zart und romantisch, ideal für einen Ring mit Charakter.</li>
+            <li><strong>Platin:</strong> besonders edel, hautverträglich und langlebig.</li>
+          </ul>`,
+        ],
+      },
+    ],
+  },
+];
+
+const columns = [
+  {
+    image: '/assets/img/verlobungsring-haende-paar-bingen.webp',
+    alt: 'Paar hält sich an den Händen, Verlobungsring für den Heiratsantrag in Ingelheim',
+    title: 'Die richtige Ringgröße – auch für den Überraschungs\u00ADantrag',
+    paragraphs: [
+      'Ihr Heiratsantrag soll eine Überraschung bleiben? Kein Problem. Bringen Sie uns einfach einen Ring Ihrer Partnerin oder Ihres Partners mit, der am Ringfinger getragen wird. Wir messen die Ringgröße diskret aus.',
+      'Alternativ können Sie den Ring nach dem Antrag kostenlos anpassen lassen. So sitzt der Ring am großen Tag und danach perfekt.',
+    ],
+  },
+  {
+    image: '/assets/img/verlobungsring-solitaer-rosegold-bingen.webp',
+    alt: 'Solitärring in Roségold, Verlobungsring kaufen für Paare aus Ingelheim',
+    title: 'Was kostet ein Verlobungsring in Ingelheim?',
+    paragraphs: [
+      'Der Preis eines Antragsrings hängt vor allem vom Diamanten ab, also von Karat, Schliff, Farbe und Reinheit. Dazu kommen Material und Fassung. Ein schlichter Solitärring in Weißgold ist deutlich günstiger als ein Platinring mit einem 1-Karat-Brillanten.',
+      'In der Beratung zeigen wir Ihnen Verlobungsringe für jedes Budget und erklären transparent, wofür Sie bezahlen. Auch Ihr Altgold können Sie bei uns anrechnen lassen.',
+    ],
+  },
+];
+
+const infoColumns = [
+  {
+    blocks: [
+      {
+        title: 'So kommen Sie aus Ingelheim zu uns',
+        paragraphs: [
+          'Über die A60 sind Sie von Ingelheim aus in rund 15 Minuten bei uns. Auch mit der Regionalbahn ab Bahnhof Ingelheim erreichen Sie uns bequem. Rund um unser Geschäft gibt es viele Parkplätze.',
+        ],
+      },
+    ],
+  },
+  {
+    blocks: [
+      {
+        title: 'Unser Tipp',
+        paragraphs: [
+          'Planen Sie für einen individuellen Diamantring etwas Vorlauf ein. Und wenn nach dem Ja die Hochzeit ansteht, finden Sie bei uns auch die passenden <a href="/trauringe-ingelheim">Trauringe und Eheringe</a>, perfekt abgestimmt auf Ihren Verlobungsring.',
+        ],
+      },
+    ],
+  },
+];
+
+const faq = [
+  {
+    question: 'An welcher Hand trägt man den Verlobungsring?',
+    answer: 'In Deutschland meist am Ringfinger der linken Hand. Den Ehering tragen die meisten nach der Hochzeit rechts. Manche stecken den Verlobungsring dann dazu, andere tragen ihn weiter links.',
+  },
+  {
+    question: 'Wie viel sollte ein Verlobungsring kosten?',
+    answer: 'Eine feste Regel gibt es nicht. Entscheidend ist, dass der Ring zu Ihnen, zu Ihrem Partner oder Ihrer Partnerin und zu Ihrem Budget passt.',
+  },
+  {
+    question: 'Passt der Verlobungsring später zum Ehering?',
+    answer: 'Wir achten darauf, dass Verlobungsring und <a href="/trauringe-ingelheim">Ehering</a> in Material, Farbe und Form harmonieren. Auf Wunsch gestalten wir beide als abgestimmtes Ring-Set.',
+  },
+  {
+    question: 'Kann ich den Ring nach dem Antrag umtauschen oder anpassen?',
+    answer: 'Die Größe passen wir gern an. Zu Umtausch und Rückgabe beraten wir Sie individuell.',
+  },
+  {
+    question: 'Wo finden wir Sie?',
+    answer: 'Unsere Filiale liegt in der Basilikastraße 30, 55411 Bingen am Rhein, nicht weit von der Ingelheimer Innenstadt entfernt. Öffnungszeiten: Mo, Di, Do, Fr 10:00–17:30 Uhr, Mi und Sa 10:00–14:00 Uhr.',
+  },
+];
+---
+<Base
+  title="Verlobungsringe in Ingelheim | Diamantringe vom Juwelier Fein"
+  description="Verlobungsring für Ingelheim: Solitärringe mit Brillant, Diamanten mit Zertifikat, diskrete Beratung zur Ringgröße bei Juwelier Fein. Jetzt Termin vereinbaren!"
+>
+  <PageHero
+    kicker="Ihr Antragsring mit persönlicher Beratung"
+    title="Verlobungsringe in Ingelheim"
+    text="Sie möchten die Frage aller Fragen stellen? Dann fehlt nur noch der passende Verlobungsring. In unserer Filiale von Juwelier Fein, nicht weit von der Ingelheimer Innenstadt entfernt, finden Sie Verlobungsringe, die Ihre Liebe sichtbar machen: vom klassischen Solitärring mit Brillant über zarte Diamantringe bis zum individuellen Antragsring nach Ihren Wünschen. Wir beraten Sie diskret, helfen Ihnen bei der Wahl des Diamanten und finden mit Ihnen die richtige Ringgröße – mitten in Rheinhessen."
+    buttonLabel="Termin vereinbaren"
+    buttonHref="/kontakt"
+    image="/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp"
+    slides={['/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp']}
+    imagePosition="20% center"
+    imageLabel="Weinberge und Dorf in Rheinhessen bei Ingelheim, Verlobungsringe für den Heiratsantrag in der Region"
+  >
+    <RatingBadge />
+  </PageHero>
+
+  <RingSlider
+    set="verlobungsringe"
+    title="Verlobungsringe in Gold, Weißgold & Roségold"
+    text="Ein kleiner Einblick in unsere Kollektion. Die ganze Auswahl zeigen wir Ihnen gern bei einem Besuch in unserer Filiale."
+  />
+
+  <SplitFeature
+    kicker="Ingelheim & Rheinhessen"
+    title="Verlobungsring kaufen in Ingelheim – warum vor Ort?"
+    text={`Ein Verlobungsring ist ein Versprechen für die Zukunft. Deshalb lohnt es sich, ihn nicht nur nach einem Foto im Internet auszuwählen, sondern in Ruhe anzusehen. In unserer Filiale, nicht weit von der Ingelheimer Innenstadt entfernt, sehen Sie, wie ein Brillant im echten Licht funkelt. Sie vergleichen verschiedene Fassungen und Ringschienen und lassen sich ehrlich beraten.<br><br>Auch nach dem Antrag sind wir für Sie da: Größenanpassung, Reinigung oder eine Gravur Ihres Antragsrings sind bei uns schnell erledigt.`}
+    image="/assets/img/verlobungsring-diamant-solitaer-bingen.webp"
+    alt="Diamant-Solitärring, Verlobungsringe mit Brillant für Paare aus Ingelheim"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={diamondColumns} />
+
+  <FeatureCards
+    titleBefore="In vier Schritten zu Ihrem"
+    titleHighlight="Verlobungsring"
+    intro="Von der ersten Idee bis zum großen Moment begleiten wir Sie persönlich und diskret."
+    items={steps}
+  />
+
+  <SplitFeature
+    kicker="Rotweinstadt & Kaiserpfalz"
+    title="Ihr Juwelier für Verlobungsringe in Ingelheim und Rheinhessen"
+    text={regionText}
+    image="/assets/img/verlobungsring-antrag-ring-anstecken-bingen.webp"
+    alt="Verlobungsring wird angesteckt, Antragsringe für Paare aus Ingelheim und Rheinhessen"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={infoColumns} />
+
+  <TextColumns items={columns} />
+
+  <Faq heading="Häufige Fragen zu Verlobungsringen" items={faq} />
+
+  <SeoTextColumns
+    columns={[
+      {
+        blocks: [
+          {
+            title: 'Jetzt Beratungstermin vereinbaren',
+            paragraphs: [
+              'Lassen Sie sich von unserer Auswahl an <a href="/verlobungsring">Verlobungsringen</a> inspirieren. Wir freuen uns darauf, Sie als Paar aus Ingelheim persönlich zu beraten und mit Ihnen den Ring zu finden, der Ihren Heiratsantrag unvergesslich macht. Vielleicht schon beim nächsten Glas Ingelheimer Rotwein.',
+            ],
+          },
+        ],
+      },
+      {
+        blocks: [
+          {
+            title: 'So finden Sie uns',
+            paragraphs: [
+              'Juwelier Fein, Basilikastraße 30, 55411 Bingen am Rhein. Telefon: <a href="tel:+4967213087840">06721 3087840</a>. Oder <a href="/kontakt">vereinbaren Sie online einen Termin</a>.',
+            ],
+          },
+        ],
+      },
+    ]}
+  />
+
+  <ContactBanner text="Jetzt Beratungstermin vereinbaren." buttonLabel="Jetzt Termin vereinbaren" />
+
+  <Reviews />
+</Base>

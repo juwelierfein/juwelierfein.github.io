@@ -61,7 +61,12 @@
                       <li><a href="/trauringe-ingelheim">Trauringe Ingelheim</a></li>
                     </ul>
                   </li>
-                  <li class="nav-sub-item"><a href="/verlobungsring">Verlobungsringe</a></li>
+                  <li class="nav-sub-item has-flyout">
+                    <a href="/verlobungsring">Verlobungsringe</a>
+                    <ul class="nav-flyout">
+                      <li><a href="/verlobungsringe-ingelheim">Verlobungsringe Ingelheim</a></li>
+                    </ul>
+                  </li>
                 </ul>
               </li>
 
@@ -135,7 +140,8 @@
     }
     .nav-flyout {
       top: -0.5rem;
-      left: 100%;
+      right: 100%;
+      white-space: nowrap;
     }
     .has-sub:hover > .nav-sub,
     .has-sub:focus-within > .nav-sub,
@@ -159,14 +165,14 @@
     .mobile-nav ul.nav-sub li a:hover {
       background: #faf7f2;
     }
-    .has-flyout > a::after {
+    .has-flyout > a::before {
       content: '';
-      float: right;
+      float: left;
       width: 6px;
       height: 6px;
-      margin: 5px 0 0 12px;
-      border-right: 1.5px solid currentColor;
-      border-top: 1.5px solid currentColor;
+      margin: 5px 12px 0 0;
+      border-left: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
       transform: rotate(45deg);
     }
   }
