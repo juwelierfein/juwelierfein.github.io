@@ -34,18 +34,9 @@ const steps = [
   },
 ];
 
+const regionText = `Ingelheim ist als Rotweinstadt und Ort der Kaiserpfalz Karls des Großen weit über Rheinhessen hinaus bekannt. Viele Paare feiern ihre Hochzeit auf einem Weingut zwischen den Reben oder geben sich in der historischen Altstadt das Jawort. Die passenden Eheringe finden Sie bei uns ganz in der Nähe.<br><br>Zu uns kommen Paare aus allen Stadtteilen, aus Nieder-Ingelheim, Ober-Ingelheim, Frei-Weinheim, Großwinternheim, Heidesheim und Wackernheim. Auch aus dem Umland und dem Rhein-Main-Gebiet reisen Brautpaare an, etwa aus Gau-Algesheim, Budenheim, Schwabenheim, Mainz oder Wiesbaden.`;
+
 const regionColumns = [
-  {
-    blocks: [
-      {
-        title: 'Ihr Juwelier für Trauringe in Ingelheim und Rheinhessen',
-        paragraphs: [
-          'Ingelheim ist als Rotweinstadt und Ort der Kaiserpfalz Karls des Großen weit über Rheinhessen hinaus bekannt. Viele Paare feiern ihre Hochzeit auf einem Weingut zwischen den Reben oder geben sich in der historischen Altstadt das Jawort. Die passenden Eheringe finden Sie bei uns ganz in der Nähe.',
-          'Zu uns kommen Paare aus allen Stadtteilen, aus Nieder-Ingelheim, Ober-Ingelheim, Frei-Weinheim, Großwinternheim, Heidesheim und Wackernheim. Auch aus dem Umland und dem Rhein-Main-Gebiet reisen Brautpaare an, etwa aus Gau-Algesheim, Budenheim, Schwabenheim, Mainz oder Wiesbaden.',
-        ],
-      },
-    ],
-  },
   {
     blocks: [
       {
@@ -170,14 +161,25 @@ const faq = [
     linkHref="/kontakt"
   />
 
-  <SeoTextColumns columns={regionColumns} />
-
   <FeatureCards
     titleBefore="In vier Schritten zu Ihren"
     titleHighlight="Eheringen"
     intro="Von der ersten Idee bis zur fertigen Gravur begleiten wir Sie persönlich."
     items={steps}
   />
+
+  <SplitFeature
+    kicker="Rotweinstadt &amp; Kaiserpfalz"
+    title="Ihr Juwelier für Trauringe in Ingelheim und Rheinhessen"
+    text={regionText}
+    image="/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp"
+    imagePosition="25% center"
+    alt="Weinberge und Dorf in Rheinhessen bei Ingelheim, Trauringe und Eheringe für Brautpaare aus der Region"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={regionColumns} />
 
   <SeoTextColumns columns={seoColumns} />
 
