@@ -310,7 +310,9 @@ button {
 a.toggle-nav {
   position: absolute;
   top: 36px;
-  right: 28px; }
+  right: 24px;
+  width: 32px;
+  height: 30px; }
 
 
 
@@ -318,7 +320,8 @@ a.toggle-nav {
   z-index: 9999;
   background: #252525;
   padding: 20px 0px;
-  width: 50%;
+  width: 75%;
+  max-width: 340px;
   height: 100vh;
   transition: all .3s ease-in-out;
   transform: translateX(-100%);
