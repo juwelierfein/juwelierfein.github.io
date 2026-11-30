@@ -12,6 +12,7 @@ const {
   video = '',
   poster = '',
   divider = true,
+  imagePosition = '',
 } = Astro.props;
 ---
 <section id="hero_outer" class="page-hero">
@@ -23,7 +24,7 @@ const {
       data-video={video ? 'true' : undefined}
       role="img"
       aria-label={imageLabel}
-      style={`background-image: url(${image})`}
+      style={`background-image: url(${image})${imagePosition ? `; background-position: ${imagePosition}` : ''}`}
     >
       {video && (
         <video class="hero-video" src={video} poster={poster || undefined} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
