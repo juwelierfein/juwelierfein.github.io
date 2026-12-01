@@ -69,14 +69,28 @@ import { christmas } from '../data/site';
   .notification .xmas-msg { display: none; }
   html.xmas .notification .xmas-msg { display: inline; }
   html.xmas .notification .default-msg { display: none; }
-  .xmas-star {
-    color: #d8c29d;
+  .xmas-tree {
     display: inline-block;
-    margin: 0 0.6em;
-    font-size: 0.85em;
-    animation: xmas-twinkle 2.4s ease-in-out infinite;
+    width: 14px;
+    height: 17px;
+    margin: -4px 0.7em 0;
+    vertical-align: middle;
   }
-  .xmas-star + .xmas-text + .xmas-star { animation-delay: 1.2s; }
+
+  /* Tannengirlande mit roten Kugeln unter dem Menü */
+  html.xmas #header::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -40px;
+    height: 46px;
+    z-index: 30;
+    pointer-events: none;
+    background: url(/assets/img/xmas/girlande.svg) 0 0 / 240px 46px repeat-x;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.12));
+  }
+  @media only screen and (max-width: 600px) {
+    html.xmas #header::after { background-size: 180px 34px; height: 34px; bottom: -30px; }
+  }
 
   /* Goldene Lichterkette unter der Kopfleiste */
   html.xmas .notification::after {
@@ -92,15 +106,11 @@ import { christmas } from '../data/site';
     animation: xmas-lights 3s ease-in-out infinite alternate;
   }
 
-  @keyframes xmas-twinkle {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.8); }
-  }
   @keyframes xmas-lights {
     from { opacity: 0.55; }
     to { opacity: 1; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .xmas-star, html.xmas .notification::after { animation: none; }
+    html.xmas .notification::after { animation: none; }
   }
 </style>
