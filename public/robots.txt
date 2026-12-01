@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://juwelier-fein.de/sitemap-index.xml
+Sitemap: https://juwelier-fein.de/sitemap.xml

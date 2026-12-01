@@ -1,5 +1,19 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { renameSync, rmSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+// Eine einzige sitemap.xml im Root statt sitemap-index.xml + sitemap-0.xml
+const singleSitemap = {
+  name: 'single-sitemap',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const out = fileURLToPath(dir);
+      renameSync(out + 'sitemap-0.xml', out + 'sitemap.xml');
+      rmSync(out + 'sitemap-index.xml');
+    },
+  },
+};
 
 export default defineConfig({
   site: 'https://juwelier-fein.de',
@@ -18,5 +32,6 @@ export default defineConfig({
         return item;
       },
     }),
+    singleSitemap,
   ],
 });
