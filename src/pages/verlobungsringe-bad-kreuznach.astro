@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RatingBadge from '../components/RatingBadge.astro';
+import RingSlider from '../components/RingSlider.astro';
+import SplitFeature from '../components/SplitFeature.astro';
+import FeatureCards from '../components/FeatureCards.astro';
+import TextColumns from '../components/TextColumns.astro';
+import SeoTextColumns from '../components/SeoTextColumns.astro';
+import Faq from '../components/Faq.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import Reviews from '../components/Reviews.astro';
+
+const steps = [
+  {
+    icon: 'angebot',
+    title: '1. Termin vereinbaren',
+    text: 'Reservieren Sie online oder telefonisch Ihren Beratungstermin, auf Wunsch vertraulich und außerhalb der Stoßzeiten.',
+  },
+  {
+    icon: 'diamant',
+    title: '2. Beratung',
+    text: 'Wir zeigen Ihnen Solitärringe, Diamanten und Fassungen und besprechen Ihr Budget.',
+  },
+  {
+    icon: 'fassung',
+    title: '3. Fertigung',
+    text: 'Ihr Antragsring wird nach Ihren Wünschen gefertigt. Die Lieferzeit nennen wir Ihnen bei der Beratung.',
+  },
+  {
+    icon: 'groesse',
+    title: '4. Abholung',
+    text: 'Sie holen Ihren Ring ab, sicher verpackt in einem schönen Etui für den großen Moment.',
+  },
+];
+
+const regionText = `Bad Kreuznach bietet schöne Orte für einen Heiratsantrag: den Blick vom Rotenfels über das Nahetal, die Kauzenburg hoch über der Stadt, einen Spaziergang durch das Salinental mit seinen Gradierwerken oder die Brückenhäuser auf der Alten Nahebrücke. Den passenden Antragsring für diesen Moment finden Sie bei uns ganz in der Nähe.<br><br>Unsere Kunden kommen aus allen Stadtteilen, aus Bad Münster am Stein-Ebernburg, Planig, Bosenheim, Ippesheim und Winzenheim. Auch aus dem ganzen Landkreis Bad Kreuznach kommen sie zu uns, etwa aus Bad Sobernheim, Langenlonsheim, Bretzenheim, Hackenheim oder Rüdesheim an der Nahe.`;
+
+const diamondColumns = [
+  {
+    blocks: [
+      {
+        title: 'Der Diamant – das Herz Ihres Verlobungsrings',
+        paragraphs: [
+          'Bei einem Diamantring entscheiden die sogenannten 4C über Schönheit und Wert des Steins:',
+          `<ul>
+            <li><strong>Carat (Karat):</strong> das Gewicht des Diamanten. Sehr gefragt sind Steine zwischen 0,25 und 1,00 ct.</li>
+            <li><strong>Cut (Schliff):</strong> bestimmt, wie stark der Stein funkelt. Neben dem klassischen Brillantschliff sind Oval-, Kissen-, Tropfen- und Prinzessschliff beliebt.</li>
+            <li><strong>Color (Farbe):</strong> Je farbloser der Diamant, desto seltener und wertvoller ist er.</li>
+            <li><strong>Clarity (Reinheit):</strong> gibt an, wie viele natürliche Einschlüsse ein Diamant hat.</li>
+          </ul>`,
+          'Zu größeren Steinen erhalten Sie ein Zertifikat, zum Beispiel von GIA, HRD oder IGI. Wer eine Alternative sucht, findet bei uns auch Labordiamanten sowie Farbedelsteine wie Saphir, Rubin oder Smaragd.',
+        ],
+      },
+    ],
+  },
+  {
+    blocks: [
+      {
+        title: 'Fassung und Material – so wird Ihr Diamantring einzigartig',
+        paragraphs: [
+          'Die Fassung hält den Stein und prägt den Stil Ihres Rings. Die Krappenfassung lässt viel Licht an den Brillanten und bringt ihn besonders zum Funkeln. Die Zargenfassung umschließt den Stein und schützt ihn im Alltag. Beim Halo-Ring umrahmen kleine Diamanten den Hauptstein, ein Memoire-Ring ist rundum mit Steinen besetzt.',
+          'Beim Material haben Sie die Wahl:',
+          `<ul>
+            <li><strong>Weißgold:</strong> der beliebteste Rahmen für Diamanten, modern und elegant.</li>
+            <li><strong>Gelbgold:</strong> warm und klassisch, in 585 oder 750 Gold.</li>
+            <li><strong>Roségold:</strong> zart und romantisch, ideal für einen Ring mit Charakter.</li>
+            <li><strong>Platin:</strong> besonders edel, hautverträglich und langlebig.</li>
+          </ul>`,
+        ],
+      },
+    ],
+  },
+];
+
+const columns = [
+  {
+    image: '/assets/img/verlobungsring-haende-paar-bingen.webp',
+    alt: 'Paar hält sich an den Händen, Verlobungsring für den Heiratsantrag in Bad Kreuznach',
+    title: 'Die richtige Ringgröße – auch für den Überraschungs\u00ADantrag',
+    paragraphs: [
+      'Ihr Heiratsantrag soll eine Überraschung bleiben? Leihen Sie sich unauffällig einen Ring aus, den Ihr Partner oder Ihre Partnerin am Ringfinger trägt, und bringen Sie ihn zu uns. Wir ermitteln die Ringgröße in wenigen Sekunden.',
+      'Alternativ können Sie den Ring nach dem Antrag kostenlos anpassen lassen. So sitzt der Ring am großen Tag und danach perfekt.',
+    ],
+  },
+  {
+    image: '/assets/img/verlobungsring-solitaer-rosegold-bingen.webp',
+    alt: 'Solitärring in Roségold, Verlobungsring kaufen für Paare aus Bad Kreuznach',
+    title: 'Was kostet ein Verlobungsring in Bad Kreuznach?',
+    paragraphs: [
+      'Der Preis eines Antragsrings hängt vor allem vom Diamanten ab, also von Karat, Schliff, Farbe und Reinheit. Dazu kommen Material und Fassung. Ein feiner Solitärring in 585 Weißgold ist schon mit kleinerem Budget erhältlich, ein Platinring mit einem Diamanten von einem Karat kostet deutlich mehr.',
+      'In der Beratung zeigen wir Ihnen Verlobungsringe für jedes Budget und erklären transparent, wofür Sie bezahlen. Auch Ihr Altgold können Sie bei uns anrechnen lassen.',
+    ],
+  },
+];
+
+const infoColumns = [
+  {
+    blocks: [
+      {
+        title: 'So kommen Sie aus Bad Kreuznach zu uns',
+        paragraphs: [
+          'Über die A61 sind Sie von Bad Kreuznach aus in rund 20 Minuten bei uns. Auch mit der Regionalbahn ab Bahnhof Bad Kreuznach erreichen Sie uns bequem. Rund um unser Geschäft gibt es viele Parkplätze.',
+        ],
+      },
+    ],
+  },
+  {
+    blocks: [
+      {
+        title: 'Unser Tipp',
+        paragraphs: [
+          'Planen Sie für einen individuellen Diamantring etwas Vorlauf ein. Und wenn nach dem Ja die Hochzeit ansteht, finden Sie bei uns auch die passenden <a href="/trauringe-bad-kreuznach">Trauringe und Eheringe</a>, perfekt abgestimmt auf Ihren Verlobungsring.',
+        ],
+      },
+    ],
+  },
+];
+
+const faq = [
+  {
+    question: 'An welcher Hand trägt man den Verlobungsring?',
+    answer: 'In Deutschland in der Regel links am Ringfinger. Der Ehering wird nach der Hochzeit meist rechts getragen. Manche tragen später beide Ringe an einer Hand.',
+  },
+  {
+    question: 'Wie viel sollte ein Verlobungsring kosten?',
+    answer: 'Eine feste Regel gibt es nicht. Entscheidend ist, dass der Ring zu Ihnen, zu Ihrem Partner oder Ihrer Partnerin und zu Ihrem Budget passt.',
+  },
+  {
+    question: 'Passt der Verlobungsring später zum Ehering?',
+    answer: 'Wir achten darauf, dass Verlobungsring und <a href="/trauringe-bad-kreuznach">Ehering</a> in Material, Farbe und Form harmonieren. Auf Wunsch gestalten wir beide als abgestimmtes Ring-Set.',
+  },
+  {
+    question: 'Kann ich den Ring nach dem Antrag umtauschen oder anpassen?',
+    answer: 'Die Größe passen wir gern an. Zu Umtausch und Rückgabe beraten wir Sie individuell.',
+  },
+  {
+    question: 'Wo finden wir Sie?',
+    answer: 'Unsere Filiale liegt in der Basilikastraße 30, 55411 Bingen am Rhein, nicht weit von Bad Kreuznach entfernt. Öffnungszeiten: Mo, Di, Do, Fr 10:00–17:30 Uhr, Mi und Sa 10:00–14:00 Uhr.',
+  },
+];
+---
+<Base
+  title="Verlobungsringe in Bad Kreuznach | Diamantringe vom Juwelier Fein"
+  description="Verlobungsring für Bad Kreuznach: Solitärringe mit Brillant, zertifizierte Diamanten und diskrete Hilfe bei der Ringgröße. Jetzt Termin buchen!"
+>
+  <PageHero
+    kicker="Ihr Antragsring mit persönlicher Beratung"
+    title="Verlobungsringe in Bad Kreuznach"
+    text="Sie haben die Person gefunden, mit der Sie Ihr Leben teilen möchten – jetzt fehlt nur noch der Ring für die große Frage. In unserer Filiale von Juwelier Fein, nicht weit von Bad Kreuznach entfernt, finden Sie Verlobungsringe für jeden Geschmack: zeitlose Solitärringe mit Brillant, verspielte Halo-Ringe, schlichte Modelle in Gelbgold oder einen individuell gefertigten Antragsring. Wir beraten Sie vertraulich, erklären Ihnen alles Wichtige rund um den Diamanten und helfen Ihnen, die Ringgröße unauffällig herauszufinden."
+    buttonLabel="Termin vereinbaren"
+    buttonHref="/kontakt"
+    image="/assets/img/heiratsantrag-verlobungsring-bingen.webp"
+    slides={['/assets/img/heiratsantrag-verlobungsring-bingen.webp']}
+    imageLabel="Heiratsantrag mit Verlobungsring, Diamantringe für Paare aus Bad Kreuznach und dem Naheland"
+  >
+    <RatingBadge />
+  </PageHero>
+
+  <RingSlider
+    set="verlobungsringe"
+    title="Verlobungsringe in Gold, Weißgold & Roségold"
+    text="Ein kleiner Einblick in unsere Kollektion. Die ganze Auswahl zeigen wir Ihnen gern bei einem Besuch in unserer Filiale."
+  />
+
+  <SplitFeature
+    kicker="Bad Kreuznach & Naheland"
+    title="Warum Sie Ihren Verlobungsring vor Ort kaufen sollten"
+    text={`Wie ein Diamant wirklich funkelt, zeigt kein Bildschirm. Erst wenn Sie den Stein im Licht drehen, sehen Sie sein Feuer. In unserer Filiale, nicht weit von Bad Kreuznach entfernt, vergleichen Sie verschiedene Steine, Schliffe und Fassungen nebeneinander. Wir sagen Ihnen ehrlich, welcher Ring zu Ihrem Budget passt.<br><br>Auch nach dem Ja sind wir für Sie da: Wir passen die Größe an, reinigen den Diamantring oder fügen eine Gravur hinzu.`}
+    image="/assets/img/verlobungsring-diamant-solitaer-bingen.webp"
+    alt="Diamant-Solitärring, Verlobungsringe mit Brillant für Paare aus Bad Kreuznach"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={diamondColumns} />
+
+  <FeatureCards
+    titleBefore="In vier Schritten zu Ihrem"
+    titleHighlight="Verlobungsring"
+    intro="Von der ersten Idee bis zum großen Moment begleiten wir Sie persönlich und diskret."
+    items={steps}
+  />
+
+  <SplitFeature
+    kicker="Rotenfels, Kauzenburg & Salinental"
+    title="Ihr Juwelier für Verlobungsringe in Bad Kreuznach und an der Nahe"
+    text={regionText}
+    image="/assets/img/verlobungsring-antrag-ring-anstecken-bingen.webp"
+    alt="Verlobungsring wird angesteckt, Antragsringe für Paare aus Bad Kreuznach und dem Naheland"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={infoColumns} />
+
+  <TextColumns items={columns} />
+
+  <Faq heading="Häufige Fragen zu Verlobungsringen" items={faq} />
+
+  <SeoTextColumns
+    columns={[
+      {
+        blocks: [
+          {
+            title: 'Jetzt Beratungstermin vereinbaren',
+            paragraphs: [
+              'Lassen Sie sich von unserer Auswahl an <a href="/verlobungsring">Verlobungsringen</a> inspirieren. Wir freuen uns darauf, Sie persönlich zu beraten und mit Ihnen den Ring zu finden, der Ihren Antrag unvergesslich macht, ob auf dem Rotenfels, an der Nahe oder ganz privat zu Hause.',
+            ],
+          },
+        ],
+      },
+      {
+        blocks: [
+          {
+            title: 'So finden Sie uns',
+            paragraphs: [
+              'Juwelier Fein, Basilikastraße 30, 55411 Bingen am Rhein. Telefon: <a href="tel:+4967213087840">06721 3087840</a>. Oder <a href="/kontakt">vereinbaren Sie online einen Termin</a>.',
+            ],
+          },
+        ],
+      },
+    ]}
+  />
+
+  <ContactBanner text="Jetzt Beratungstermin vereinbaren." buttonLabel="Jetzt Termin vereinbaren" />
+
+  <Reviews />
+</Base>
