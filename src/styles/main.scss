@@ -517,6 +517,7 @@ a.toggle-nav {
     display: block;
     background-color: transparent;
     width: 100%;
+    max-width: none;
     height: unset;
     transform: translateX(0%);
     text-align: right;
