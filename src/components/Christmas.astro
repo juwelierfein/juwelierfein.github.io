@@ -19,12 +19,12 @@ import { christmas } from '../data/site';
         };
         resize();
         window.addEventListener('resize', resize);
-        const count = w < 600 ? 28 : 55;
+        const count = w < 600 ? 8 : 16;
         const flakes = Array.from({ length: count }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: 1 + Math.random() * 2.4,
-          s: 0.25 + Math.random() * 0.6,
+          r: 0.8 + Math.random() * 1.4,
+          s: 0.2 + Math.random() * 0.35,
           drift: Math.random() * Math.PI * 2,
           gold: Math.random() < 0.35,
         }));
@@ -40,9 +40,9 @@ import { christmas } from '../data/site';
             if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
             ctx.beginPath();
             ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = f.gold ? 'rgba(216,194,157,0.85)' : 'rgba(255,255,255,0.9)';
+            ctx.fillStyle = f.gold ? 'rgba(216,194,157,0.45)' : 'rgba(255,255,255,0.6)';
             ctx.shadowColor = f.gold ? 'rgba(216,194,157,0.6)' : 'rgba(0,0,0,0.12)';
-            ctx.shadowBlur = 3;
+            ctx.shadowBlur = 2;
             ctx.fill();
           }
           requestAnimationFrame(tick);
