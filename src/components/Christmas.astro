@@ -3,6 +3,27 @@ import { christmas } from '../data/site';
 ---
 {christmas.enabled && (
   <>
+    <aside id="xmas-banner" aria-label="Weihnachtsangebote" hidden>
+      <button type="button" class="xmas-banner-close" aria-label="Hinweis schließen">&times;</button>
+      <img class="xmas-banner-tree" src="/assets/img/xmas/tannenbaum.svg" alt="" width="34" height="41">
+      <div class="xmas-banner-body">
+        <p class="xmas-banner-kicker">Weihnachten bei Juwelier Fein</p>
+        <p class="xmas-banner-text">Kommen Sie vorbei und schauen Sie sich unsere tollen Weihnachtsangebote an!</p>
+        <a class="xmas-banner-link" href="/kontakt">So finden Sie uns &rarr;</a>
+      </div>
+    </aside>
+    <script>
+      const b = document.getElementById('xmas-banner');
+      if (b && document.documentElement.classList.contains('xmas') && sessionStorage.getItem('xmasBannerClosed') !== '1') {
+        b.hidden = false;
+        setTimeout(() => b.classList.add('is-visible'), 1200);
+        b.querySelector('.xmas-banner-close')?.addEventListener('click', () => {
+          b.classList.remove('is-visible');
+          sessionStorage.setItem('xmasBannerClosed', '1');
+          setTimeout(() => { b.hidden = true; }, 400);
+        });
+      }
+    </script>
     <canvas id="xmas-snow" aria-hidden="true"></canvas>
     <script>
       const root = document.documentElement;
@@ -104,6 +125,75 @@ import { christmas } from '../data/site';
       radial-gradient(circle at 50% 50%, #f3e3c0 0 1.6px, rgba(216,194,157,0.55) 2.4px, transparent 3.8px) 0 0 / 28px 7px repeat-x,
       radial-gradient(circle at 50% 50%, #fff6e0 0 1.6px, rgba(255,240,200,0.6) 2.4px, transparent 3.8px) 14px 0 / 28px 7px repeat-x;
     animation: xmas-lights 3s ease-in-out infinite alternate;
+  }
+
+  /* Weihnachts-Banner unten links */
+  #xmas-banner {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 9000;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    padding: 18px 40px 18px 18px;
+    background: linear-gradient(135deg, #1d4d33 0%, #133824 100%);
+    border: 1px solid #d8c29d;
+    border-top: 4px solid #a5121d;
+    color: #fff;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+    font-family: Jost, "Helvetica Neue", Arial, sans-serif;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  #xmas-banner.is-visible { opacity: 1; transform: none; }
+  #xmas-banner[hidden] { display: none; }
+  .xmas-banner-tree { flex: 0 0 auto; width: 34px; height: 41px; margin-top: 2px; }
+  .xmas-banner-kicker {
+    margin: 0 0 6px;
+    color: #d8c29d;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .xmas-banner-text {
+    margin: 0 0 10px;
+    font-family: "Libre Baskerville", Georgia, serif;
+    font-size: 16px;
+    line-height: 1.45;
+    color: #fff;
+  }
+  .xmas-banner-link {
+    color: #d8c29d;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(216, 194, 157, 0.6);
+  }
+  .xmas-banner-link:hover { color: #fff; border-color: #fff; }
+  .xmas-banner-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    background: transparent;
+    color: #d8c29d;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .xmas-banner-close:hover { color: #fff; }
+  @media only screen and (max-width: 600px) {
+    #xmas-banner { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 14px 38px 14px 14px; }
+    .xmas-banner-text { font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #xmas-banner { transition: none; }
   }
 
   @keyframes xmas-lights {
