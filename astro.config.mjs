@@ -21,6 +21,7 @@ export default defineConfig({
   build: { format: 'file' },
   redirects: {
     '/produkte/silberschmuck': '/',
+    '/produkte/uhren': '/',
     '/wichtig': '/impressum',
     '/wichtig2': '/datenschutz',
   },
