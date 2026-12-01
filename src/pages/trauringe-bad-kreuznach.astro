@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RatingBadge from '../components/RatingBadge.astro';
+import RingSlider from '../components/RingSlider.astro';
+import SplitFeature from '../components/SplitFeature.astro';
+import FeatureCards from '../components/FeatureCards.astro';
+import TextColumns from '../components/TextColumns.astro';
+import SeoTextColumns from '../components/SeoTextColumns.astro';
+import Faq from '../components/Faq.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import Reviews from '../components/Reviews.astro';
+
+const steps = [
+  {
+    icon: 'angebot',
+    title: '1. Termin vereinbaren',
+    text: 'Reservieren Sie online oder telefonisch Ihren Beratungstermin. So haben wir ausreichend Zeit nur für Sie.',
+  },
+  {
+    icon: 'groesse',
+    title: '2. Beratung und Anprobe',
+    text: 'Sie probieren verschiedene Trauringe, Materialien und Profile an. Wir messen Ihre Ringgröße und besprechen Brillant und Gravur.',
+  },
+  {
+    icon: 'fassung',
+    title: '3. Fertigung',
+    text: 'Ihre Eheringe werden nach Ihren Wünschen gefertigt. Die Lieferzeit nennen wir Ihnen bei der Beratung.',
+  },
+  {
+    icon: 'diamant',
+    title: '4. Abholung',
+    text: 'Sie holen Ihre Trauringe ab, prüfen den Sitz und lassen sich alles noch einmal in Ruhe zeigen.',
+  },
+];
+
+const regionText = `Bad Kreuznach ist als Kurstadt bekannt, mit dem Salinental, den Gradierwerken und den historischen Brückenhäusern auf der Alten Nahebrücke. Viele Paare sagen hier Ja: im Standesamt, im Kurpark oder auf einem Weingut im Weinbaugebiet Nahe. Die passenden Eheringe finden Sie bei uns ganz in der Nähe.<br><br>Zu uns kommen Brautpaare aus allen Stadtteilen, etwa aus Bad Münster am Stein-Ebernburg, Planig, Bosenheim, Ippesheim und Winzenheim. Auch aus dem ganzen Landkreis Bad Kreuznach kommen Paare zu uns, zum Beispiel aus Bad Sobernheim, Langenlonsheim, Bretzenheim, Hackenheim oder Rüdesheim an der Nahe.`;
+
+const regionColumns = [
+  {
+    blocks: [
+      {
+        title: 'So kommen Sie aus Bad Kreuznach zu uns',
+        paragraphs: [
+          'Über die A61 sind Sie von Bad Kreuznach aus in rund 20 Minuten bei uns. Auch mit der Regionalbahn ab Bahnhof Bad Kreuznach erreichen Sie uns bequem. Rund um unser Geschäft gibt es viele Parkplätze.',
+        ],
+      },
+      {
+        title: 'Unser Tipp',
+        paragraphs: [
+          'Starten Sie etwa drei bis vier Monate vor der Hochzeit. In der Hochzeitssaison an der Nahe sind Termine gefragt. So bleibt genug Puffer für Fertigung, Gravur und Anpassungen. Schon vorab stöbern? Im <a href="/trauringkonfigurator">Trauringkonfigurator</a> stellen Sie Ihr Wunschpaar zusammen.',
+        ],
+      },
+    ],
+  },
+];
+
+const columns = [
+  {
+    image: '/assets/img/trauringe-gerstner-etui-bingen.webp',
+    alt: 'Trauringe im Etui, Eheringe mit Beratung für Paare aus Bad Kreuznach beim Juwelier Fein',
+    title: 'Ringgröße, Ringbreite und Profil',
+    paragraphs: [
+      'Die richtige Ringgröße ist entscheidend für den Tragekomfort. Wir messen Ihre Ringweite mit Messringen in der passenden Breite, am besten am Nachmittag, wenn die Finger ihren normalen Umfang haben.',
+      'Schmale Trauringe ab 3 mm wirken filigran, breite Modelle ab 6 mm markant. Bei breiten Eheringen wählen wir oft eine halbe Größe mehr. Ein innen gewölbtes Komfortprofil gleitet leichter über das Fingergelenk und sorgt dafür, dass sich der Ring auch nach Jahren noch gut anfühlt.',
+    ],
+  },
+  {
+    image: '/assets/img/ringe-glitzer-juwelier-bingen.webp',
+    alt: 'Funkelnde Ringe mit Brillanten, Trauringe mit Gravur für Paare aus Bad Kreuznach',
+    title: 'Oberfläche, Brillant und Gravur',
+    paragraphs: [
+      'Ob hochglanzpoliert, matt, eismatt, gebürstet oder mit Hammerschlag: Die Oberfläche gibt Ihren Trauringen ihren Charakter. Viele Paare entscheiden sich für einen Damenring mit Brillant oder einem Diamantband, während der Herrenring schlicht bleibt.',
+      'Den letzten persönlichen Schliff bekommt Ihr Ehering durch die Gravur: Namen, Hochzeitsdatum, ein kurzer Satz, Ihre Handschrift oder sogar ein Fingerabdruck auf der Innenseite.',
+    ],
+  },
+];
+
+const seoColumns = [
+  {
+    blocks: [
+      {
+        title: 'Gold, Platin oder Palladium – welches Material passt zu Ihren Trauringen?',
+        paragraphs: [
+          'Das Material bestimmt Farbe, Gewicht, Tragegefühl und Preis Ihrer Eheringe:',
+          `<ul>
+            <li><strong>Gelbgold:</strong> der zeitlose Klassiker mit warmem Farbton. Üblich sind die Legierungen 585 Gold (58,5 % Feingold) und 750 Gold (75 % Feingold).</li>
+            <li><strong>Weißgold:</strong> modern und elegant, harmoniert besonders schön mit Diamanten und Brillanten.</li>
+            <li><strong>Roségold:</strong> ein sanfter Rotton, romantisch und passend zu den Weinbergen an der Nahe.</li>
+            <li><strong>Platin:</strong> schwer, sehr hautverträglich und farbbeständig. Ein Trauring aus Platin ist eine Entscheidung für Generationen.</li>
+            <li><strong>Palladium:</strong> weiß wie Platin, aber leichter und meist günstiger.</li>
+            <li><strong>Bicolor und Tricolor:</strong> mehrere Goldfarben in einem Ring, perfekt, wenn Sie sich nicht festlegen möchten.</li>
+          </ul>`,
+        ],
+      },
+    ],
+  },
+  {
+    blocks: [
+      {
+        title: 'Was kosten Trauringe in Bad Kreuznach?',
+        paragraphs: [
+          'Der Preis für Trauringe hängt vor allem vom Material, dem Goldgehalt, dem Gewicht, der Ringbreite und von zusätzlichen Steinen ab. Schmale Trauringe in 585 Gold sind schon mit kleinem Budget möglich, breite Platinringe mit Brillanten kosten deutlich mehr.',
+          'In der Beratung zeigen wir Ihnen Eheringe für jedes Budget und erstellen Ihnen ein transparentes Angebot für den Paarpreis, ohne versteckte Kosten. Auch Ihr Altgold können Sie bei uns anrechnen lassen.',
+        ],
+      },
+    ],
+  },
+];
+
+const faq = [
+  {
+    question: 'Wann sollten wir unsere Trauringe kaufen?',
+    answer: 'Ideal sind drei bis vier Monate vor der Hochzeit. Bei individuellen Wünschen oder Brillantbesatz lieber etwas früher.',
+  },
+  {
+    question: 'Kann die Ringgröße später angepasst werden?',
+    answer: 'Bei vielen Modellen ist eine Anpassung um ein bis zwei Größen möglich. Bei Ringen mit umlaufendem Steinbesatz geht das nur eingeschränkt. Wir beraten Sie gern.',
+  },
+  {
+    question: 'Muss der Ehering zum Verlobungsring passen?',
+    answer: 'Nicht unbedingt, aber viele Bräute tragen beide Ringe zusammen. Wir achten darauf, dass <a href="/verlobungsring">Verlobungsring</a> und Trauring in Material, Farbe und Breite harmonieren.',
+  },
+  {
+    question: 'Können wir eigenes Gold verwenden?',
+    answer: 'Ja. Altgold, etwa von Erbstücken, kann angerechnet werden. Mehr dazu bei unserem <a href="/produkte/goldankauf">Goldankauf</a>.',
+  },
+  {
+    question: 'Wo finden wir Sie?',
+    answer: 'Unsere Filiale liegt in der Basilikastraße 30, 55411 Bingen am Rhein, nicht weit von Bad Kreuznach entfernt. Öffnungszeiten: Mo, Di, Do, Fr 10:00–17:30 Uhr, Mi und Sa 10:00–14:00 Uhr.',
+  },
+];
+
+---
+<Base
+  title="Trauringe & Eheringe in Bad Kreuznach | Juwelier Fein"
+  description="Trauringe für Bad Kreuznach: Eheringe in Gold, Platin & Palladium, Gravur, exakte Ringgröße und persönliche Beratung. Jetzt Termin vereinbaren!"
+>
+  <PageHero
+    kicker="Ihr Juwelier für Paare an der Nahe"
+    title="Trauringe & Eheringe in Bad Kreuznach"
+    text="Der Antrag ist gemacht, das Datum steht – jetzt geht es um das Symbol, das Sie beide ein Leben lang tragen werden. In unserer Filiale von Juwelier Fein, nicht weit von Bad Kreuznach entfernt, finden Sie Trauringe, die zu Ihrem Stil und Ihrem Alltag passen: schlichte Eheringe in Gelbgold, elegante Modelle in Weißgold oder Platin und zarte Damenringe mit Brillant. Wir beraten Sie persönlich, ermitteln Ihre exakte Ringgröße und begleiten Sie vom ersten Termin bis zur fertigen Gravur."
+    buttonLabel="Termin vereinbaren"
+    buttonHref="/kontakt"
+    image="/assets/img/trauringe-brautpaar-haende-bingen.webp"
+    slides={['/assets/img/trauringe-brautpaar-haende-bingen.webp']}
+    imageLabel="Brautpaar mit Trauringen, Eheringe für Paare aus Bad Kreuznach und dem Naheland"
+  >
+    <RatingBadge />
+  </PageHero>
+
+  <RingSlider text="Ein kleiner Einblick in unsere Kollektion. Die ganze Auswahl zeigen wir Ihnen gern bei einem Besuch in unserer Filiale." />
+
+  <SplitFeature
+    kicker="Bad Kreuznach & Naheland"
+    title="Warum Sie Ihre Eheringe vor Ort kaufen sollten"
+    text={`Online sehen viele Ringe gleich aus. Erst am Finger zeigt sich, ob Breite, Profil und Gewicht wirklich passen. In unserer Filiale, nicht weit von Bad Kreuznach entfernt, probieren Sie verschiedene Trauringe direkt an, vergleichen Oberflächen bei Tageslicht und lassen sich ehrlich beraten, ganz ohne Zeitdruck.<br><br>Auch nach der Hochzeit bleiben wir Ihr Ansprechpartner: Wir weiten Ihren Ehering, frischen die Oberfläche auf oder ergänzen eine Gravur.`}
+    image="/assets/img/goldene-eheringe-seide-juwelier-bingen.webp"
+    alt="Goldene Eheringe auf Seide, Trauringe und Eheringe für Paare aus Bad Kreuznach"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <FeatureCards
+    titleBefore="In vier Schritten zu Ihren"
+    titleHighlight="Eheringen"
+    intro="Von der ersten Idee bis zur fertigen Gravur begleiten wir Sie persönlich."
+    items={steps}
+  />
+
+  <SplitFeature
+    kicker="Kurstadt &amp; Weinbaugebiet Nahe"
+    title="Trauringe für Paare aus Bad Kreuznach und dem Naheland"
+    text={regionText}
+    image="/assets/img/brautpaar-hochzeit-trauringe-bingen.webp"
+    alt="Brautpaar auf dem Weg zur Trauung, Trauringe und Eheringe für Paare aus Bad Kreuznach"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={regionColumns} />
+
+  <SeoTextColumns columns={seoColumns} />
+
+  <TextColumns items={columns} />
+
+  <Faq heading="Häufige Fragen zu Trauringen und Eheringen" items={faq} />
+
+  <SeoTextColumns
+    columns={[
+      {
+        blocks: [
+          {
+            title: 'Jetzt Beratungstermin vereinbaren',
+            paragraphs: [
+              'Lassen Sie sich von unserer Auswahl an <a href="/produkte/ringe">Trauringen und Eheringen</a> inspirieren. Wir freuen uns darauf, Sie als Paar aus Bad Kreuznach persönlich zu beraten und mit Ihnen die Ringe zu finden, die Ihre Geschichte erzählen: von der Trauung an der Nahe bis zur Goldenen Hochzeit.',
+            ],
+          },
+        ],
+      },
+      {
+        blocks: [
+          {
+            title: 'So finden Sie uns',
+            paragraphs: [
+              'Juwelier Fein, Basilikastraße 30, 55411 Bingen am Rhein. Telefon: <a href="tel:+4967213087840">06721 3087840</a>. Oder <a href="/kontakt">vereinbaren Sie online einen Termin</a>.',
+            ],
+          },
+        ],
+      },
+    ]}
+  />
+
+  <ContactBanner text="Jetzt Beratungstermin vereinbaren." buttonLabel="Jetzt Termin vereinbaren" />
+
+  <Reviews />
+</Base>
