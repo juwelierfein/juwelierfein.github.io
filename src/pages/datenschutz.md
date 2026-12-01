@@ -36,7 +36,7 @@ Diese Website nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vert
 
 ## 4. Cookies und Tracking
 
-Wir selbst setzen auf dieser Website keine Cookies und verwenden keine Analyse- oder Tracking-Dienste (z. B. Google Analytics) und keine Werbenetzwerke. Cookies können jedoch durch eingebundene Inhalte Dritter gesetzt werden (siehe Abschnitt 6, Trauring-Konfigurator).
+Wir selbst setzen auf dieser Website keine Cookies und verwenden keine Analyse- oder Tracking-Dienste (z. B. Google Analytics) und keine Werbenetzwerke. Cookies können jedoch durch eingebundene Inhalte Dritter gesetzt werden (siehe Abschnitt 6, Trauring-Konfigurator, und Abschnitt 8, Google Maps).
 
 Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden, einzeln über deren Annahme entscheiden oder Cookies generell ausschließen. Anleitungen finden Sie hier:
 
@@ -70,15 +70,21 @@ Die Einbindung erfolgt auf Grundlage unseres berechtigten Interesses an einer an
 
 Soweit Sie im Shop bestellen, erfolgt die Verarbeitung zur Erfüllung des Kaufvertrags (Art. 6 Abs. 1 lit. b DSGVO). Informationen zum Umgang mit Ihren Daten finden Sie in der [Datenschutzerklärung von Breuning](https://www.breuning.de/datenschutz) sowie in den Hinweisen im Shop selbst.
 
-## 8. Links zu sozialen Netzwerken
+## 8. Google Maps
+
+Auf unserer Kontaktseite können Sie eine Karte von Google Maps einblenden, um unseren Standort zu sehen. Die Karte wird erst geladen, wenn Sie auf „Karte anzeigen“ klicken. Erst dann wird eine Verbindung zu den Servern von Google hergestellt. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei erhält Google mindestens Ihre IP-Adresse und technische Angaben zu Ihrem Browser; Google kann außerdem Cookies setzen und Daten an Server in den USA übertragen. Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert.
+
+Die Einbindung erfolgt auf Grundlage Ihrer Einwilligung durch den Klick auf „Karte anzeigen“ (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie können die Einwilligung jederzeit für die Zukunft widerrufen, indem Sie die Seite neu laden; die Karte wird dann nicht mehr angezeigt. Informationen zum Umgang mit Ihren Daten finden Sie in der [Datenschutzerklärung von Google](https://policies.google.com/privacy).
+
+## 9. Links zu sozialen Netzwerken
 
 Auf unserer Website verlinken wir auf unser Profil bei Instagram. Es handelt sich lediglich um einen Link, es werden keine Plugins eingebunden. Erst wenn Sie den Link anklicken, werden Daten an Instagram (Meta Platforms Ireland Limited, Merrion Road, Dublin 4, Irland) übermittelt. Informationen dazu finden Sie in der [Datenschutzrichtlinie von Instagram](https://help.instagram.com/519522125107875).
 
-## 9. Schriftarten
+## 10. Schriftarten
 
 Die auf dieser Website verwendeten Schriftarten werden lokal von unserem Server bereitgestellt. Es findet keine Verbindung zu Schriftarten-Servern Dritter (z. B. Google Fonts) statt.
 
-## 10. Ihre Rechte
+## 11. Ihre Rechte
 
 Ihnen stehen gegenüber uns als Verantwortlichem folgende Rechte zu:
 
@@ -94,7 +100,7 @@ Ihnen stehen gegenüber uns als Verantwortlichem folgende Rechte zu:
 
 Zur Ausübung Ihrer Rechte genügt eine formlose Mitteilung an die oben genannten Kontaktdaten.
 
-## 11. Beschwerderecht bei einer Aufsichtsbehörde
+## 12. Beschwerderecht bei einer Aufsichtsbehörde
 
 Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Zuständig für uns ist:
 
@@ -102,6 +108,6 @@ Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinlan
 Hintere Bleiche 34, 55116 Mainz  
 [www.datenschutz.rlp.de](https://www.datenschutz.rlp.de)
 
-## 12. Aktualität dieser Erklärung
+## 13. Aktualität dieser Erklärung
 
 Diese Datenschutzerklärung hat den Stand November 2026. Wenn wir unsere Website ändern oder neue Dienste einbinden, passen wir sie entsprechend an.

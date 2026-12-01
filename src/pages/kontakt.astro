@@ -1,0 +1,134 @@
+---
+import Page from '../layouts/Page.astro';
+import { mapsUrl } from '../data/site';
+
+const frontmatter = {
+  title: 'Kontakt',
+  image: '/assets/img/juwelier-fein-geschaeft-bingen.webp',
+  imageLabel: 'Verkaufsraum von Juwelier Fein in der Basilikastraße 30 in Bingen',
+  description:
+    'Schreiben Sie uns! Einfach an kontakt@info-juwelier-fein.de oder nutzen Sie das untenstehende Kontaktformular. Natürlich erreichen Sie uns ebenfalls telefonisch unter 06721 3087840.',
+};
+const embedUrl =
+  'https://www.google.com/maps?q=Juwelier+Fein,+Basilikastra%C3%9Fe+30,+55411+Bingen+am+Rhein&z=16&output=embed';
+---
+<Page frontmatter={frontmatter}>
+  <p>Mit unserem Kontaktformular geht es allerdings am schnellsten.</p>
+
+  <form action="https://formspree.io/f/mdorbeya" method="POST" class="simple-form">
+    <input type="hidden" name="_subject" value="Kontaktanfrage Website" />
+    <div class="field">
+      <label for="k-name">Name:</label>
+      <input type="text" id="k-name" name="name" required />
+    </div>
+    <div class="field">
+      <label for="k-email">E-Mail:</label>
+      <input type="email" id="k-email" name="_replyto" required />
+    </div>
+    <div class="field">
+      <label for="k-message">Nachricht:</label>
+      <textarea id="k-message" name="message" rows="5" required></textarea>
+    </div>
+    <button class="submit--button" type="submit">Nachricht senden</button>
+  </form>
+
+  <section class="location" aria-labelledby="standort-heading">
+    <h2 id="standort-heading">So finden Sie uns</h2>
+    <div class="location-grid">
+      <div class="location-info">
+        <p><strong>Juwelier Fein</strong><br />Basilikastraße 30<br />55411 Bingen am Rhein</p>
+        <p><a href="tel:+4967213087840">06721 3087840</a></p>
+        <p>
+          <strong>Öffnungszeiten</strong><br />
+          Mo, Di, Do, Fr: 10:00 – 17:30 Uhr<br />
+          Mi, Sa: 10:00 – 14:00 Uhr
+        </p>
+        <a class="location-route" href={mapsUrl} target="_blank" rel="noopener">Route planen &rarr;</a>
+      </div>
+      <div class="location-map" data-src={embedUrl}>
+        <div class="location-consent">
+          <p>
+            Mit Klick auf den Button wird die Karte von Google Maps geladen. Dabei werden Daten (z.&nbsp;B. Ihre
+            IP-Adresse) an Google übermittelt. Mehr dazu in unserer <a href="/datenschutz">Datenschutzerklärung</a>.
+          </p>
+          <button type="button" class="location-load">Karte anzeigen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.location-map').forEach((box) => {
+    box.querySelector('.location-load')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = box.dataset.src || '';
+      f.title = 'Standort Juwelier Fein, Basilikastraße 30, Bingen am Rhein';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.setAttribute('allowfullscreen', '');
+      box.innerHTML = '';
+      box.appendChild(f);
+      box.classList.add('is-loaded');
+    });
+  });
+</script>
+
+<style>
+  .location { margin-top: 4rem; }
+  .location h2 { margin-bottom: 1.5rem; }
+  .location-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 2fr;
+    gap: 2rem;
+    align-items: stretch;
+  }
+  .location-info p { margin: 0 0 1rem; line-height: 1.6; }
+  .location-info a { color: inherit; }
+  .location-info a.location-route {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #a88a55;
+    text-decoration: none;
+    border-bottom: 1px solid #d8c29d;
+  }
+  .location-map {
+    position: relative;
+    min-height: 360px;
+    background: #f6f1e8 url(/assets/img/juwelier-fein-geschaeft-bingen.webp) center / cover;
+  }
+  .location-map::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(250, 247, 242, 0.88);
+  }
+  .location-map.is-loaded::before { display: none; }
+  .location-consent {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+    padding: 2rem;
+    text-align: center;
+  }
+  .location-consent p { max-width: 440px; font-size: 14px; line-height: 1.6; margin: 0 0 1.2rem; }
+  .location-load {
+    padding: 0.8rem 1.8rem;
+    border: 0;
+    background: #e6d5b8;
+    color: #6b5530;
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .location-load:hover { background: #d8c29d; }
+  .location-map :global(iframe) { display: block; width: 100%; height: 100%; min-height: 360px; border: 0; }
+  @media only screen and (max-width: 760px) {
+    .location-grid { grid-template-columns: 1fr; }
+  }
+</style>
