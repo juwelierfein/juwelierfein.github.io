@@ -1,0 +1,16 @@
+---
+import { christmas } from '../data/site';
+const cfg = JSON.stringify({ from: christmas.from, until: christmas.until });
+---
+{christmas.enabled && (
+  <script is:inline define:vars={{ cfg }}>
+    (function () {
+      var c = JSON.parse(cfg), d = new Date();
+      var m = d.getMonth() + 1, t = d.getDate();
+      var after = m > c.from.month || (m === c.from.month && t >= c.from.day);
+      var before = m < c.until.month || (m === c.until.month && t <= c.until.day);
+      var on = c.from.month > c.until.month ? (after || before) : (after && before);
+      if (on || location.search.indexOf('xmas') > -1) document.documentElement.classList.add('xmas');
+    })();
+  </script>
+)}

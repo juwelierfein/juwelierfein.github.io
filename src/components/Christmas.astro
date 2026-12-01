@@ -1,0 +1,106 @@
+---
+import { christmas } from '../data/site';
+---
+{christmas.enabled && (
+  <>
+    <canvas id="xmas-snow" aria-hidden="true"></canvas>
+    <script>
+      const root = document.documentElement;
+      const canvas = document.getElementById('xmas-snow') as HTMLCanvasElement | null;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (canvas && root.classList.contains('xmas') && !reduce) {
+        const ctx = canvas.getContext('2d')!;
+        let w = 0, h = 0, dpr = 1;
+        const resize = () => {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth; h = window.innerHeight;
+          canvas.width = w * dpr; canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resize();
+        window.addEventListener('resize', resize);
+        const count = w < 600 ? 28 : 55;
+        const flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1 + Math.random() * 2.4,
+          s: 0.25 + Math.random() * 0.6,
+          drift: Math.random() * Math.PI * 2,
+          gold: Math.random() < 0.35,
+        }));
+        let visible = true;
+        document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) requestAnimationFrame(tick); });
+        function tick() {
+          if (!visible) return;
+          ctx.clearRect(0, 0, w, h);
+          for (const f of flakes) {
+            f.y += f.s;
+            f.drift += 0.01;
+            f.x += Math.sin(f.drift) * 0.35;
+            if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = f.gold ? 'rgba(216,194,157,0.85)' : 'rgba(255,255,255,0.9)';
+            ctx.shadowColor = f.gold ? 'rgba(216,194,157,0.6)' : 'rgba(0,0,0,0.12)';
+            ctx.shadowBlur = 3;
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+    </script>
+  </>
+)}
+
+<style is:global>
+  #xmas-snow { display: none; }
+  html.xmas #xmas-snow {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Kopfleiste: Weihnachtsgruß statt Willkommen */
+  .notification .xmas-msg { display: none; }
+  html.xmas .notification .xmas-msg { display: inline; }
+  html.xmas .notification .default-msg { display: none; }
+  .xmas-star {
+    color: #d8c29d;
+    display: inline-block;
+    margin: 0 0.6em;
+    font-size: 0.85em;
+    animation: xmas-twinkle 2.4s ease-in-out infinite;
+  }
+  .xmas-star + .xmas-text + .xmas-star { animation-delay: 1.2s; }
+
+  /* Goldene Lichterkette unter der Kopfleiste */
+  html.xmas .notification::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -7px;
+    height: 7px;
+    z-index: 20;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 50%, #f3e3c0 0 1.6px, rgba(216,194,157,0.55) 2.4px, transparent 3.8px) 0 0 / 28px 7px repeat-x,
+      radial-gradient(circle at 50% 50%, #fff6e0 0 1.6px, rgba(255,240,200,0.6) 2.4px, transparent 3.8px) 14px 0 / 28px 7px repeat-x;
+    animation: xmas-lights 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes xmas-twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
+  @keyframes xmas-lights {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-star, html.xmas .notification::after { animation: none; }
+  }
+</style>

@@ -19,3 +19,11 @@ export const defaultServices = [
     text: 'Sobald Sie telefonisch oder vor Ort bestellen, legen wir sofort mit der Abwicklung los. Sie erhalten sofort eine Bestellbestätigung mit allen weiteren Informationen.',
   },
 ];
+
+// Weihnachts-Styling: aktiv zwischen diesen Daten (Monat 1–12, Tag), danach automatisch aus.
+// Komplett abschalten: enabled auf false setzen.
+export const christmas = {
+  enabled: true,
+  from: { month: 12, day: 1 },
+  until: { month: 1, day: 6 },
+};
