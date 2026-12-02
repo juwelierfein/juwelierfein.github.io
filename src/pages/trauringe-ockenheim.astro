@@ -1,0 +1,218 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RatingBadge from '../components/RatingBadge.astro';
+import RingSlider from '../components/RingSlider.astro';
+import SplitFeature from '../components/SplitFeature.astro';
+import FeatureCards from '../components/FeatureCards.astro';
+import TextColumns from '../components/TextColumns.astro';
+import SeoTextColumns from '../components/SeoTextColumns.astro';
+import Faq from '../components/Faq.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import Reviews from '../components/Reviews.astro';
+
+const steps = [
+  {
+    icon: 'angebot',
+    title: '1. Termin vereinbaren',
+    text: 'Vereinbaren Sie online oder telefonisch Ihren Beratungstermin, gern auch an einem Samstagvormittag. So haben wir ausreichend Zeit nur für Sie.',
+  },
+  {
+    icon: 'groesse',
+    title: '2. Beratung und Anprobe',
+    text: 'Sie probieren verschiedene Trauringe, Materialien und Profile an. Wir messen Ihre Ringgröße und besprechen Brillant und Gravur.',
+  },
+  {
+    icon: 'fassung',
+    title: '3. Fertigung',
+    text: 'Ihre Eheringe werden nach Ihren Wünschen gefertigt. Die Lieferzeit nennen wir Ihnen bei der Beratung.',
+  },
+  {
+    icon: 'diamant',
+    title: '4. Abholung',
+    text: 'Sie holen Ihre Trauringe ab, prüfen den Sitz und lassen sich alles noch einmal in Ruhe zeigen.',
+  },
+];
+
+const regionText = `Ockenheim ist ein Weinort mit über 1.200 Jahren Geschichte, eingebettet in die Hügel Rheinhessens. Viele Paare verbinden ihre Hochzeit mit diesem Ort: ein Fotoshooting an der Wingertsschaukel, der Blick vom Balkon Rheinhessens über das Rheintal, die Trauung in der Pfarrkirche St. Peter und Paul oder die Feier auf einem der Ockenheimer Weingüter. Für diesen Tag finden Sie bei uns die passenden Eheringe.<br><br>Zu uns kommen Brautpaare aus Ockenheim und der ganzen Verbandsgemeinde Gau-Algesheim, aus Dromersheim, Appenheim, Schwabenheim und Ingelheim, also aus dem gesamten Landkreis Mainz-Bingen.`;
+
+const regionColumns = [
+  {
+    blocks: [
+      {
+        title: 'So kommen Sie aus Ockenheim zu uns',
+        paragraphs: [
+          'Von Ockenheim aus sind Sie mit dem Auto in rund 10 Minuten bei uns. Rund um unser Geschäft gibt es viele Parkplätze.',
+        ],
+      },
+      {
+        title: 'Unser Tipp',
+        paragraphs: [
+          'Beginnen Sie drei bis vier Monate vor der Hochzeit mit der Suche. In der Hochzeitssaison in Rheinhessen sind Termine schnell vergeben. So bleibt genug Puffer für Fertigung, Gravur und Anpassungen. Schon vorab stöbern? Im <a href="/trauringkonfigurator">Trauringkonfigurator</a> stellen Sie Ihr Wunschpaar zusammen.',
+        ],
+      },
+    ],
+  },
+];
+
+const columns = [
+  {
+    image: '/assets/img/trauringe-gerstner-etui-bingen.webp',
+    alt: 'Trauringe im Etui, Eheringe mit Beratung für Paare aus Ockenheim beim Juwelier Fein',
+    title: 'Ringgröße, Ringbreite und Profil',
+    paragraphs: [
+      'Die richtige Ringgröße ist entscheidend für den Tragekomfort. Wir messen Ihre Ringweite mit Messringen in der passenden Breite, am besten am Nachmittag, wenn die Finger ihren normalen Umfang haben.',
+      'Schmale Trauringe ab 3 mm wirken filigran, breite Modelle ab 6 mm markant. Bei breiten Eheringen wählen wir oft eine halbe Größe mehr. Ein innen gewölbtes Komfortprofil gleitet leichter über das Fingergelenk und sorgt dafür, dass sich der Ring auch nach Jahren noch gut anfühlt.',
+    ],
+  },
+  {
+    image: '/assets/img/ringe-glitzer-juwelier-bingen.webp',
+    alt: 'Funkelnde Ringe mit Brillanten, Trauringe mit Gravur für Paare aus Ockenheim',
+    title: 'Oberfläche, Brillant und Gravur',
+    paragraphs: [
+      'Ob hochglanzpoliert, matt, eismatt, gebürstet oder mit Hammerschlag: Die Oberfläche gibt Ihren Trauringen ihren Charakter. Viele Paare entscheiden sich für einen Damenring mit Brillant oder einem Diamantband, während der Herrenring schlicht bleibt.',
+      'Den letzten persönlichen Schliff bekommt Ihr Ehering durch die Gravur: Namen, Hochzeitsdatum, ein kurzer Satz, Ihre Handschrift oder sogar ein Fingerabdruck auf der Innenseite.',
+    ],
+  },
+];
+
+const seoColumns = [
+  {
+    blocks: [
+      {
+        title: 'Gold, Platin oder Palladium – welches Material passt zu Ihren Trauringen?',
+        paragraphs: [
+          'Das Material bestimmt Farbe, Gewicht, Tragegefühl und Preis Ihrer Eheringe:',
+          `<ul>
+            <li><strong>Gelbgold:</strong> der zeitlose Klassiker mit warmem Farbton. Üblich sind die Legierungen 585 Gold (58,5 % Feingold) und 750 Gold (75 % Feingold).</li>
+            <li><strong>Weißgold:</strong> modern und elegant, harmoniert besonders schön mit Diamanten und Brillanten.</li>
+            <li><strong>Roségold:</strong> ein sanfter Rotton, romantisch wie ein Rosé aus den rheinhessischen Weinbergen.</li>
+            <li><strong>Platin:</strong> schwer, sehr hautverträglich und farbbeständig. Ein Trauring aus Platin ist eine Entscheidung für Generationen.</li>
+            <li><strong>Palladium:</strong> weiß wie Platin, aber leichter und meist günstiger.</li>
+            <li><strong>Bicolor und Tricolor:</strong> mehrere Goldfarben in einem Ring, perfekt, wenn Sie sich nicht festlegen möchten.</li>
+          </ul>`,
+        ],
+      },
+    ],
+  },
+  {
+    blocks: [
+      {
+        title: 'Was kosten Trauringe?',
+        paragraphs: [
+          'Der Preis für Trauringe hängt vor allem vom Material, dem Goldgehalt, dem Gewicht, der Ringbreite und von zusätzlichen Steinen ab. Schmale Trauringe in 585 Gold sind schon mit kleinem Budget möglich, breite Platinringe mit Brillanten kosten deutlich mehr.',
+          'In der Beratung zeigen wir Ihnen Eheringe für jedes Budget und erstellen Ihnen ein transparentes Angebot für den Paarpreis, ohne versteckte Kosten. Auf Wunsch inklusive Gravur. Altgold, etwa Erbstücke aus der Familie, rechnen wir gern an.',
+        ],
+      },
+    ],
+  },
+];
+
+const faq = [
+  {
+    question: 'Wann sollten wir unsere Trauringe kaufen?',
+    answer: 'Ideal sind drei bis vier Monate vor der Hochzeit. Bei individuellen Wünschen oder Brillantbesatz lieber etwas früher.',
+  },
+  {
+    question: 'Kann die Ringgröße später angepasst werden?',
+    answer: 'Bei vielen Modellen ist eine Anpassung um ein bis zwei Größen möglich. Bei Ringen mit umlaufendem Steinbesatz geht das nur eingeschränkt. Wir beraten Sie gern.',
+  },
+  {
+    question: 'Muss der Ehering zum Verlobungsring passen?',
+    answer: 'Nicht unbedingt, aber viele Bräute tragen beide Ringe zusammen. Wir achten darauf, dass <a href="/verlobungsring">Verlobungsring</a> und Trauring in Material, Farbe und Breite harmonieren.',
+  },
+  {
+    question: 'Können wir eigenes Gold verwenden?',
+    answer: 'Ja. Altgold, etwa von Erbstücken, kann angerechnet werden. Mehr dazu bei unserem <a href="/produkte/goldankauf">Goldankauf</a>.',
+  },
+  {
+    question: 'Wo finden wir Sie?',
+    answer: 'Unsere Filiale liegt in der Basilikastraße 30, 55411 Bingen am Rhein, nur rund 10 Autominuten von Ockenheim entfernt. Öffnungszeiten: Mo, Di, Do, Fr 10:00–17:30 Uhr, Mi und Sa 10:00–14:00 Uhr.',
+  },
+];
+
+---
+<Base
+  title="Trauringe & Eheringe für Ockenheim | Juwelier Fein"
+  description="Trauringe für Paare aus Ockenheim: Eheringe in Gold, Platin & Palladium, Gravur und persönliche Beratung, nur 10 Min. entfernt. Jetzt Termin vereinbaren!"
+>
+  <PageHero
+    kicker="Ihr Juwelier für Paare aus Ockenheim"
+    title="Trauringe & Eheringe für Ockenheim"
+    text="Zwischen Weinbergen und Jakobsberg haben Sie Ja gesagt, jetzt suchen Sie die Ringe, die dieses Versprechen sichtbar machen. In unserer Filiale von Juwelier Fein, nicht weit von Ockenheim entfernt, finden Sie Trauringe, die zu Ihnen passen: klassische Eheringe in Gelbgold, moderne Modelle in Weißgold, Roségold oder Platin und Damenringe mit funkelndem Brillant. Wir nehmen uns Zeit für Ihre Beratung, bestimmen Ihre Ringgröße genau und begleiten Sie bis zur fertigen Gravur."
+    buttonLabel="Termin vereinbaren"
+    buttonHref="/kontakt"
+    image="/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp"
+    slides={['/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp']}
+    imagePosition="20% center"
+    imageLabel="Weinberge und Dorf in Rheinhessen, Trauringe und Eheringe für Brautpaare aus Ockenheim"
+  >
+    <RatingBadge />
+  </PageHero>
+
+  <RingSlider text="Ein kleiner Einblick in unsere Kollektion. Die ganze Auswahl zeigen wir Ihnen gern bei einem Besuch in unserer Filiale." />
+
+  <SplitFeature
+    kicker="Ockenheim &amp; Rheinhessen"
+    title="Eheringe für Paare aus Ockenheim – kurze Wege, ehrliche Beratung"
+    text={`Von Ockenheim sind Sie in nur rund 10 Minuten bei uns. Statt Trauringe online nach Fotos zu bestellen, probieren Sie bei uns verschiedene Breiten, Profile und Oberflächen in Ruhe an. So merken Sie sofort, welcher Ehering sich gut anfühlt, heute und in vielen Jahren.<br><br>Auch nach der Hochzeit sind wir in Ihrer Nähe: Größenanpassung, Reinigung oder eine zusätzliche Gravur sind schnell erledigt.`}
+    image="/assets/img/goldene-eheringe-seide-juwelier-bingen.webp"
+    alt="Goldene Eheringe auf Seide, Trauringe und Eheringe für Paare aus Ockenheim"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <FeatureCards
+    titleBefore="In vier Schritten zu Ihren"
+    titleHighlight="Eheringen"
+    intro="Von der ersten Idee bis zur fertigen Gravur begleiten wir Sie persönlich."
+    items={steps}
+  />
+
+  <SplitFeature
+    kicker="Weinort mit über 1.200 Jahren Geschichte"
+    title="Trauringe für den Weinort Ockenheim und Rheinhessen"
+    text={regionText}
+    image="/assets/img/brautpaar-hochzeit-trauringe-bingen.webp"
+    alt="Brautpaar auf dem Weg zur Trauung, Trauringe und Eheringe für Paare aus Ockenheim"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={regionColumns} />
+
+  <SeoTextColumns columns={seoColumns} />
+
+  <TextColumns items={columns} />
+
+  <Faq heading="Häufige Fragen von Paaren aus Ockenheim" items={faq} />
+
+  <SeoTextColumns
+    columns={[
+      {
+        blocks: [
+          {
+            title: 'Jetzt Beratungstermin vereinbaren',
+            paragraphs: [
+              'Ob Hochzeit am Jakobsberg, Feier im Weingut oder Trauung im Standesamt: Wir finden mit Ihnen die <a href="/produkte/ringe">Trauringe und Eheringe</a>, die Sie ein Leben lang begleiten. Wir freuen uns auf Ihren Besuch.',
+            ],
+          },
+        ],
+      },
+      {
+        blocks: [
+          {
+            title: 'So finden Sie uns',
+            paragraphs: [
+              'Juwelier Fein, Basilikastraße 30, 55411 Bingen am Rhein. Telefon: <a href="tel:+4967213087840">06721 3087840</a>. Oder <a href="/kontakt">vereinbaren Sie online einen Termin</a>.',
+            ],
+          },
+        ],
+      },
+    ]}
+  />
+
+  <ContactBanner text="Jetzt Beratungstermin vereinbaren." buttonLabel="Jetzt Termin vereinbaren" />
+
+  <Reviews />
+</Base>
