@@ -1,0 +1,218 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RatingBadge from '../components/RatingBadge.astro';
+import RingSlider from '../components/RingSlider.astro';
+import SplitFeature from '../components/SplitFeature.astro';
+import FeatureCards from '../components/FeatureCards.astro';
+import TextColumns from '../components/TextColumns.astro';
+import SeoTextColumns from '../components/SeoTextColumns.astro';
+import Faq from '../components/Faq.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import Reviews from '../components/Reviews.astro';
+
+const steps = [
+  {
+    icon: 'angebot',
+    title: '1. Termin vereinbaren',
+    text: 'Vereinbaren Sie online oder telefonisch Ihren Beratungstermin, gern auch an einem Samstagvormittag. So haben wir ausreichend Zeit nur für Sie.',
+  },
+  {
+    icon: 'groesse',
+    title: '2. Beratung und Anprobe',
+    text: 'Sie probieren verschiedene Trauringe, Materialien und Profile an. Wir messen Ihre Ringgröße und besprechen Brillant und Gravur.',
+  },
+  {
+    icon: 'fassung',
+    title: '3. Fertigung',
+    text: 'Ihre Eheringe werden nach Ihren Wünschen gefertigt. Die Lieferzeit nennen wir Ihnen bei der Beratung.',
+  },
+  {
+    icon: 'diamant',
+    title: '4. Abholung',
+    text: 'Sie holen Ihre Trauringe ab, prüfen den Sitz und lassen sich alles noch einmal in Ruhe zeigen.',
+  },
+];
+
+const regionText = `Mainz verbindet Geschichte und Lebensfreude: den Dom St. Martin, die Altstadt mit ihren Fachwerkhäusern rund um den Kirschgarten, die Chagall-Fenster in St. Stephan, die Promenade am Rheinufer und die Weinberge Rheinhessens direkt vor der Tür. Viele Paare geben sich hier das Jawort: im Standesamt, in einer der Mainzer Kirchen oder auf einem Weingut im Umland. Die passenden Eheringe finden Sie bei uns.<br><br>Zu uns kommen Brautpaare aus allen Mainzer Stadtteilen, etwa aus der Altstadt, Neustadt und Oberstadt, aus Gonsenheim, Finthen, Drais, Lerchenberg, Bretzenheim, Marienborn, Hechtsheim, Ebersheim, Laubenheim, Weisenau und Mombach, aber auch aus Wiesbaden, Budenheim, Nieder-Olm und Bodenheim.`;
+
+const regionColumns = [
+  {
+    blocks: [
+      {
+        title: 'So kommen Sie aus Mainz zu uns',
+        paragraphs: [
+          'Aus Mainz sind Sie über die A60 mit dem Auto in rund 30 Minuten bei uns. Auch mit der Regionalbahn ab Mainz Hauptbahnhof erreichen Sie uns bequem. Rund um unser Geschäft gibt es viele Parkplätze.',
+        ],
+      },
+      {
+        title: 'Unser Tipp',
+        paragraphs: [
+          'Beginnen Sie drei bis vier Monate vor der Hochzeit mit der Suche. In der Hochzeitssaison im Rhein-Main-Gebiet sind Beratungstermine gefragt. So bleibt genug Zeit für Fertigung, Gravur und Anpassungen. Schon vorab stöbern? Im <a href="/trauringkonfigurator">Trauringkonfigurator</a> stellen Sie Ihr Wunschpaar zusammen.',
+        ],
+      },
+    ],
+  },
+];
+
+const columns = [
+  {
+    image: '/assets/img/trauringe-gerstner-etui-bingen.webp',
+    alt: 'Trauringe im Etui, Eheringe mit Beratung für Paare aus Mainz beim Juwelier Fein',
+    title: 'Ringgröße, Breite und Profil – so sitzt Ihr Ehering perfekt',
+    paragraphs: [
+      'Damit Ihr Trauring weder drückt noch rutscht, ermitteln wir die Ringgröße mit Messringen in der Breite Ihres Wunschmodells. Am besten messen wir am Nachmittag, wenn die Finger ihren normalen Umfang haben.',
+      'Schmale Eheringe ab 3 mm wirken filigran, breite Modelle ab 6 mm markant. Bei breiten Ringen empfehlen wir oft eine halbe Größe mehr. Ein Komfortprofil mit gewölbter Innenseite trägt sich spürbar angenehmer.',
+    ],
+  },
+  {
+    image: '/assets/img/ringe-glitzer-juwelier-bingen.webp',
+    alt: 'Funkelnde Ringe mit Brillanten, Trauringe mit Gravur für Paare aus Mainz',
+    title: 'Oberfläche, Brillanten und Gravur',
+    paragraphs: [
+      'Hochglanzpoliert, seidenmatt, eismatt, gebürstet oder mit Hammerschlag: Die Oberfläche prägt den Charakter Ihrer Eheringe. Viele Paare wählen für die Braut einen Ring mit einem oder mehreren Brillanten, während der Herrenring schlicht bleibt.',
+      'Mit der Gravur machen Sie Ihre Trauringe einzigartig, zum Beispiel mit Namen, Hochzeitsdatum, den Koordinaten Ihres Lieblingsorts, Ihrer Handschrift oder Ihrem Fingerabdruck.',
+    ],
+  },
+];
+
+const seoColumns = [
+  {
+    blocks: [
+      {
+        title: 'Gold, Platin oder Palladium – das richtige Material für Ihre Trauringe',
+        paragraphs: [
+          'Ihr Ehering begleitet Sie jeden Tag. Das Material bestimmt, wie er aussieht, wie schwer er ist und was er kostet:',
+          `<ul>
+            <li><strong>Gelbgold:</strong> traditionell und warm im Ton, meist als 585 Gold (58,5 % Feingold) oder 750 Gold (75 % Feingold).</li>
+            <li><strong>Weißgold:</strong> hell, modern und der schönste Rahmen für Brillanten und Diamanten.</li>
+            <li><strong>Roségold:</strong> ein sanfter Rotton, romantisch und passend zu den Weinbergen Rheinhessens.</li>
+            <li><strong>Platin:</strong> das edelste Metall für Eheringe, schwer, hautfreundlich und dauerhaft farbecht.</li>
+            <li><strong>Palladium:</strong> ähnlich weiß wie Platin, aber leichter und preiswerter.</li>
+            <li><strong>Bicolor und Tricolor:</strong> zwei oder drei Goldfarben in einem Ring für Paare mit unterschiedlichem Geschmack.</li>
+          </ul>`,
+        ],
+      },
+    ],
+  },
+  {
+    blocks: [
+      {
+        title: 'Was kosten Trauringe?',
+        paragraphs: [
+          'Der Preis Ihrer Trauringe ergibt sich aus Material, Feingehalt, Breite, Stärke und Steinbesatz. Schmale Eheringe in 585 Gold sind schon mit kleinerem Budget möglich, breite Platinringe mit Brillanten kosten deutlich mehr.',
+          'Bei uns erhalten Sie einen transparenten Paarpreis, auf Wunsch inklusive Gravur. Altgold, etwa Erbstücke oder alten Schmuck, rechnen wir gern an.',
+        ],
+      },
+    ],
+  },
+];
+
+const faq = [
+  {
+    question: 'Wann sollten wir unsere Eheringe kaufen?',
+    answer: 'Drei bis vier Monate vor der Hochzeit sind ideal, bei individuellen Wünschen etwas früher.',
+  },
+  {
+    question: 'Kann man Trauringe später anpassen lassen?',
+    answer: 'Viele Modelle lassen sich um ein bis zwei Größen ändern. Bei rundum besetzten Ringen ist das nur eingeschränkt möglich. Wir sagen Ihnen vorher, was geht.',
+  },
+  {
+    question: 'Müssen Ehering und Verlobungsring zusammenpassen?',
+    answer: 'Nein. Wenn Sie beide Ringe zusammen tragen möchten, stimmen wir Material, Farbe und Breite von <a href="/verlobungsring">Verlobungsring</a> und Trauring aufeinander ab.',
+  },
+  {
+    question: 'Können wir eigenes Gold verwenden?',
+    answer: 'Ja, Altgold rechnen wir gern auf den Preis Ihrer Trauringe an. Mehr dazu bei unserem <a href="/produkte/goldankauf">Goldankauf</a>.',
+  },
+  {
+    question: 'Wo finden wir Sie?',
+    answer: 'Unsere Filiale liegt in der Basilikastraße 30, 55411 Bingen am Rhein, rund 30 Autominuten von Mainz entfernt. Öffnungszeiten: Mo, Di, Do, Fr 10:00–17:30 Uhr, Mi und Sa 10:00–14:00 Uhr.',
+  },
+];
+
+---
+<Base
+  title="Trauringe & Eheringe für Mainz | Juwelier Fein"
+  description="Trauringe für Paare aus Mainz: Eheringe in Gold, Platin & Palladium, Gravur, exakte Ringgröße und persönliche Beratung. Jetzt Termin vereinbaren!"
+>
+  <PageHero
+    kicker="Ihr Juwelier für Paare aus Mainz"
+    title="Trauringe & Eheringe für Mainz"
+    text="Zwei Ringe, ein Versprechen: Bei Juwelier Fein, nicht weit von Mainz entfernt, finden Sie Trauringe, die Ihre Geschichte erzählen. Ob zeitlose Eheringe in Gelbgold, moderne Partnerringe aus Platin oder ein Damenring mit funkelndem Brillant – wir beraten Sie in Ruhe, bestimmen Ihre Ringgröße präzise und begleiten Sie von der ersten Anprobe bis zur fertigen Gravur."
+    buttonLabel="Termin vereinbaren"
+    buttonHref="/kontakt"
+    image="/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp"
+    slides={['/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp']}
+    imagePosition="20% center"
+    imageLabel="Weinberge in Rheinhessen, Trauringe und Eheringe für Brautpaare aus Mainz"
+  >
+    <RatingBadge />
+  </PageHero>
+
+  <RingSlider text="Ein kleiner Einblick in unsere Kollektion. Die ganze Auswahl zeigen wir Ihnen gern bei einem Besuch in unserer Filiale." />
+
+  <SplitFeature
+    kicker="Mainz &amp; Rhein-Main"
+    title="Warum Sie Ihre Eheringe vor Ort kaufen sollten"
+    text={`Fotos im Internet zeigen nicht, wie sich ein Ring am Finger anfühlt. In unserer Filiale probieren Sie Trauringe in verschiedenen Breiten, Stärken und Profilen direkt an und vergleichen Oberflächen bei Tageslicht. So finden Sie den Ehering, den Sie auch nach Jahren noch gern tragen.<br><br>Nach der Hochzeit bleiben wir Ihr Ansprechpartner: Wir ändern die Größe, frischen die Oberfläche auf oder ergänzen nachträglich eine Gravur.`}
+    image="/assets/img/goldene-eheringe-seide-juwelier-bingen.webp"
+    alt="Goldene Eheringe auf Seide, Trauringe und Eheringe für Paare aus Mainz"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <FeatureCards
+    titleBefore="In vier Schritten zu Ihren"
+    titleHighlight="Trauringen"
+    intro="Von der ersten Idee bis zur fertigen Gravur begleiten wir Sie persönlich."
+    items={steps}
+  />
+
+  <SplitFeature
+    kicker="Landeshauptstadt am Rhein"
+    title="Trauringe für Paare aus Mainz, Rheinhessen und dem Rhein-Main-Gebiet"
+    text={regionText}
+    image="/assets/img/brautpaar-hochzeit-trauringe-bingen.webp"
+    alt="Brautpaar auf dem Weg zur Trauung, Trauringe und Eheringe für Paare aus Mainz"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={regionColumns} />
+
+  <SeoTextColumns columns={seoColumns} />
+
+  <TextColumns items={columns} />
+
+  <Faq heading="Häufige Fragen zu Trauringen für Mainz" items={faq} />
+
+  <SeoTextColumns
+    columns={[
+      {
+        blocks: [
+          {
+            title: 'Jetzt Beratung für Ihre Trauringe vereinbaren',
+            paragraphs: [
+              'Entdecken Sie unsere Auswahl an <a href="/produkte/ringe">Trauringen und Eheringen</a> und lassen Sie sich persönlich beraten. Wir freuen uns darauf, mit Ihnen die Ringe zu finden, die Sie ein Leben lang begleiten, vom Jawort am Rhein bis zur Goldenen Hochzeit.',
+            ],
+          },
+        ],
+      },
+      {
+        blocks: [
+          {
+            title: 'So finden Sie uns',
+            paragraphs: [
+              'Juwelier Fein, Basilikastraße 30, 55411 Bingen am Rhein. Telefon: <a href="tel:+4967213087840">06721 3087840</a>. Oder <a href="/kontakt">vereinbaren Sie online einen Termin</a>.',
+            ],
+          },
+        ],
+      },
+    ]}
+  />
+
+  <ContactBanner text="Jetzt Beratungstermin vereinbaren." buttonLabel="Jetzt Termin vereinbaren" />
+
+  <Reviews />
+</Base>
