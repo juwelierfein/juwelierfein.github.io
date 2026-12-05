@@ -27,3 +27,9 @@ export const christmas = {
   from: { month: 12, day: 1 },
   until: { month: 1, day: 6 },
 };
+
+// Google Analytics 4 – wird NUR nach Einwilligung im Cookie-Banner geladen.
+// Mess-ID aus GA4 (Verwaltung → Datenstreams), Format G-XXXXXXXXXX. Leer = kein Banner, kein GA.
+export const analytics = {
+  gaId: 'G-W4L41JH1P2',
+};

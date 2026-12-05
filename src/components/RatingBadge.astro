@@ -5,7 +5,13 @@ const {
   score = '5,0',
   label = 'Hervorragend · 93 Google-Rezensionen',
   href = mapsUrl,
+  awards = ['gold', 'trauring'],
 } = Astro.props;
+const allAwards = {
+  gold: { file: 'goldexperte-2027-juwelier-fein-bingen', alt: 'Auszeichnung Goldexperte 2027 von Blickpunkt Juwelier für Juwelier Fein in Bingen', title: 'Goldexperte 2027' },
+  trauring: { file: 'trauringexperte-2027-juwelier-fein-bingen', alt: 'Zertifikat Trauringexperte 2027 von Blickpunkt Juwelier für Juwelier Fein in Bingen', title: 'Trauringexperte 2027' },
+};
+const shown = awards.map((k) => allAwards[k]).filter(Boolean);
 ---
 <div class="rating">
   <svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true">
@@ -17,7 +23,39 @@ const {
   <strong>{score}</strong>
   <span class="stars" aria-hidden="true">★★★★★</span>
   <a class="label" href={href} target="_blank" rel="noopener">{label}</a>
+  {shown.length > 0 && (
+    <span class="awards">
+      {shown.map((a) => (
+        <a class="award-zoom" href={`/assets/img/zertifikate/${a.file}.webp`} data-alt={a.alt} title={`${a.title} – Blickpunkt Juwelier (vergrößern)`}>
+          <img src={`/assets/img/zertifikate/${a.file}-klein.webp`} alt={a.alt} width="120" height="167" />
+        </a>
+      ))}
+    </span>
+  )}
 </div>
+{shown.length > 0 && (
+  <dialog class="award-lightbox" aria-label="Auszeichnung vergrößert">
+    <button type="button" class="award-close" aria-label="Schließen">×</button>
+    <img src="" alt="" />
+  </dialog>
+)}
+
+<script>
+  document.querySelectorAll('.award-zoom').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const dlg = document.querySelector('.award-lightbox');
+      if (!dlg || !dlg.showModal) return; // Fallback: normaler Link
+      e.preventDefault();
+      const img = dlg.querySelector('img');
+      img.src = link.getAttribute('href');
+      img.alt = link.dataset.alt || '';
+      dlg.showModal();
+    });
+  });
+  document.querySelectorAll('.award-lightbox').forEach((dlg) => {
+    dlg.addEventListener('click', () => dlg.close());
+  });
+</script>
 
 <style>
   .rating {
@@ -42,6 +80,68 @@ const {
     text-decoration: underline;
     text-decoration-color: #b89b63;
     text-underline-offset: 4px;
+  }
+  .awards {
+    display: inline-flex;
+    gap: 8px;
+    margin-left: 6px;
+    padding-left: 14px;
+    border-left: 1px solid #b89b63;
+  }
+  .awards img {
+    display: block;
+    height: 62px;
+    width: auto;
+    transition: transform .2s;
+  }
+  .awards a:hover img {
+    transform: scale(1.06);
+  }
+  @media (max-width: 600px) {
+    .awards {
+      flex-basis: 100%;
+      justify-content: center;
+      margin-left: 0;
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+  .award-lightbox {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: 92vw;
+    max-height: 92vh;
+    overflow: visible;
+    cursor: zoom-out;
+  }
+  .award-lightbox::backdrop {
+    background: rgba(0, 0, 0, .75);
+  }
+  .award-lightbox img {
+    display: block;
+    max-width: 92vw;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+  }
+  .award-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: #fff;
+    color: #2b3744;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .awards a {
+    cursor: zoom-in;
   }
   .label:hover {
     color: #b89b63;

@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Christmas from '../components/Christmas.astro';
 import ChristmasHead from '../components/ChristmasHead.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import '../styles/main.scss';
 
 interface Props {
@@ -31,6 +32,7 @@ const canonical = new URL(cleanPath, Astro.site);
     <slot />
     <Footer />
     <Christmas />
+    <CookieConsent />
     <script>
       import '../scripts/main.js';
     </script>

@@ -36,7 +36,24 @@ Diese Website nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vert
 
 ## 4. Cookies und Tracking
 
-Wir selbst setzen auf dieser Website keine Cookies und verwenden keine Analyse- oder Tracking-Dienste (z. B. Google Analytics) und keine Werbenetzwerke. Cookies können jedoch durch eingebundene Inhalte Dritter gesetzt werden (siehe Abschnitt 6, Trauring-Konfigurator, und Abschnitt 8, Google Maps).
+Technisch notwendig speichern wir lediglich Ihre Auswahl im Cookie-Banner im lokalen Speicher Ihres Browsers (localStorage, Schlüssel „jf-consent“), damit der Banner nicht bei jedem Seitenaufruf erneut erscheint (§ 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. f DSGVO). Werbenetzwerke verwenden wir nicht.
+
+Nur mit Ihrer Einwilligung setzen wir Google Analytics ein (siehe unten, „Webanalyse mit Google Analytics“). Darüber hinaus können Cookies durch eingebundene Inhalte Dritter gesetzt werden (siehe Abschnitt 6, Trauring-Konfigurator, und Abschnitt 8, Google Maps).
+
+<a id="analytics"></a>
+### Webanalyse mit Google Analytics
+
+Sofern Sie im Cookie-Banner „Alle akzeptieren“ wählen, nutzen wir Google Analytics 4, einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google“). Google Analytics wird erst nach Ihrer Einwilligung geladen.
+
+Google Analytics setzt Cookies (z. B. „_ga“, „_ga_*“, Speicherdauer bis zu 2 Jahre) und erfasst Informationen über Ihre Nutzung dieser Website, etwa aufgerufene Seiten, Verweildauer, verwendetes Gerät und Browser, ungefähre Region sowie die verweisende Website. IP-Adressen werden von Google Analytics 4 nicht protokolliert oder gespeichert; die Zuordnung zum ungefähren Standort erfolgt anhand gekürzter Daten. Wir nutzen die Auswertungen ausschließlich, um unsere Website zu verbessern.
+
+Dabei können Daten auch an Server von Google LLC in den USA übermittelt werden. Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Mit Google besteht ein Vertrag zur Auftragsverarbeitung.
+
+Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie im Footer auf <a href="/datenschutz#analytics" data-cookie-settings>„Cookie-Einstellungen“</a> klicken und „Nur notwendige“ wählen. Die erhobenen Daten werden nach 14 Monaten automatisch gelöscht.
+
+Weitere Informationen: [Datenschutzerklärung von Google](https://policies.google.com/privacy?hl=de) und [Nutzungsbedingungen von Google Analytics](https://marketingplatform.google.com/about/analytics/terms/de/).
+
+### Cookies im Browser verwalten
 
 Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden, einzeln über deren Annahme entscheiden oder Cookies generell ausschließen. Anleitungen finden Sie hier:
 

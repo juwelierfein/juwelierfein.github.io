@@ -1,0 +1,136 @@
+---
+// Cookie-Banner (Opt-in) + Google Analytics 4 erst nach Einwilligung.
+// Auswahl wird in localStorage 'jf-consent' gespeichert ('granted' | 'denied').
+// Footer-Link [data-cookie-settings] öffnet den Banner erneut.
+import { analytics } from '../data/site';
+const gaId = analytics.gaId;
+const show = !!gaId || import.meta.env.DEV;
+---
+{show && (
+  <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" data-ga-id={gaId} hidden>
+    <div class="consent__inner">
+      <p>
+        Wir möchten mit Google Analytics anonym auswerten, wie unsere Website genutzt wird, um sie zu verbessern.
+        Dafür werden Cookies gesetzt – nur mit Ihrer Einwilligung. Sie können diese jederzeit über „Cookie-Einstellungen“
+        im Footer widerrufen. Mehr in der <a href="/datenschutz#analytics">Datenschutzerklärung</a>.
+      </p>
+      <div class="consent__buttons">
+        <button type="button" class="consent__btn" data-consent="denied">Nur notwendige</button>
+        <button type="button" class="consent__btn" data-consent="granted">Alle akzeptieren</button>
+      </div>
+    </div>
+  </div>
+)}
+
+<script>
+  const KEY = 'jf-consent';
+  const box = document.getElementById('consent');
+  const gaId = box?.dataset.gaId;
+
+  function loadGa() {
+    if (!gaId || window.__jfGa) return;
+    window.__jfGa = true;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId, { anonymize_ip: true });
+  }
+
+  function removeGaCookies() {
+    document.cookie.split(';').forEach((c) => {
+      const name = c.split('=')[0].trim();
+      if (name.startsWith('_ga')) {
+        const host = location.hostname.replace(/^www\./, '');
+        ['', `; domain=.${host}`, `; domain=${location.hostname}`].forEach((d) => {
+          document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
+        });
+      }
+    });
+  }
+
+  if (box) {
+    let choice = null;
+    try { choice = localStorage.getItem(KEY); } catch (e) {}
+    if (choice === 'granted') loadGa();
+    else if (choice !== 'denied') box.hidden = false;
+
+    box.querySelectorAll('[data-consent]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.getAttribute('data-consent');
+        try { localStorage.setItem(KEY, value); } catch (e) {}
+        box.hidden = true;
+        if (value === 'granted') loadGa();
+        else if (window.__jfGa) { removeGaCookies(); location.reload(); }
+        else removeGaCookies();
+      });
+    });
+
+    document.querySelectorAll('[data-cookie-settings]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        box.hidden = false;
+      });
+    });
+  }
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    background: #fff;
+    border-top: 2px solid #b89b63;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, .15);
+    color: #2b3744;
+  }
+  .consent[hidden] { display: none; }
+  .consent__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .consent p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .consent a {
+    color: #2b3744;
+    text-decoration: underline;
+    text-decoration-color: #b89b63;
+  }
+  .consent__buttons {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .consent__btn {
+    font: inherit;
+    font-size: 14px;
+    padding: 10px 18px;
+    border: 1px solid #2b3744;
+    background: #2b3744;
+    color: #fff;
+    cursor: pointer;
+    min-width: 150px;
+  }
+  .consent__btn:hover {
+    background: #b89b63;
+    border-color: #b89b63;
+  }
+  @media (max-width: 760px) {
+    .consent__inner { flex-direction: column; align-items: stretch; gap: 14px; }
+    .consent__buttons { flex-direction: column; }
+    .consent__btn { width: 100%; }
+  }
+</style>
