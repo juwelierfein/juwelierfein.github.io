@@ -1,0 +1,218 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RatingBadge from '../components/RatingBadge.astro';
+import RingSlider from '../components/RingSlider.astro';
+import SplitFeature from '../components/SplitFeature.astro';
+import FeatureCards from '../components/FeatureCards.astro';
+import TextColumns from '../components/TextColumns.astro';
+import SeoTextColumns from '../components/SeoTextColumns.astro';
+import Faq from '../components/Faq.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import Reviews from '../components/Reviews.astro';
+
+const steps = [
+  {
+    icon: 'angebot',
+    title: '1. Termin vereinbaren',
+    text: 'Vereinbaren Sie online oder telefonisch Ihren Beratungstermin, gern auch an einem Samstagvormittag. So haben wir ausreichend Zeit nur für Sie.',
+  },
+  {
+    icon: 'groesse',
+    title: '2. Beratung und Anprobe',
+    text: 'Sie probieren verschiedene Trauringe, Materialien und Profile an. Wir messen Ihre Ringgröße und besprechen Brillant und Gravur.',
+  },
+  {
+    icon: 'fassung',
+    title: '3. Fertigung',
+    text: 'Ihre Eheringe werden nach Ihren Wünschen gefertigt. Die Lieferzeit nennen wir Ihnen bei der Beratung.',
+  },
+  {
+    icon: 'diamant',
+    title: '4. Abholung',
+    text: 'Sie holen Ihre Trauringe ab, prüfen den Sitz und lassen sich alles noch einmal in Ruhe zeigen.',
+  },
+];
+
+const regionText = `Gau-Algesheim verbindet Geschichte und Weinkultur: Da sind der historische Marktplatz mit dem barocken Rathaus, Schloss Ardeck mit seinen Räumen für Familienfeiern und der Laurenziberg mit seiner Wallfahrtskirche und dem Blick bis in den Rheingau. Viele Paare feiern hier ihre Hochzeit, mit der Trauung in der Kirche, Fotos in den Weinbergen und einem Fest im Schloss oder auf einem Weingut. Die passenden Eheringe dafür finden Sie bei uns in Bingen.<br><br>Zu uns kommen Brautpaare aus Gau-Algesheim und Laurenziberg und aus der ganzen Verbandsgemeinde, also aus Appenheim, Bubenheim, Engelstadt, Nieder-Hilbersheim, Ober-Hilbersheim und Schwabenheim. Auch aus dem übrigen Landkreis Mainz-Bingen kommen Paare zu uns.`;
+
+const regionColumns = [
+  {
+    blocks: [
+      {
+        title: 'So kommen Sie aus Gau-Algesheim zu uns nach Bingen',
+        paragraphs: [
+          'Aus Gau-Algesheim sind Sie mit dem Auto in rund 15 Minuten bei uns in Bingen. Mit der Bahn fahren Sie ab dem Bahnhof Gau-Algesheim in wenigen Minuten bis Bingen. Parken Sie im City Center Bingen: Für die Dauer Ihres Besuchs ist das Parken kostenlos, denn wir übernehmen die Kosten – bringen Sie einfach Ihr Parkticket mit.',
+        ],
+      },
+      {
+        title: 'Unser Tipp',
+        paragraphs: [
+          'Beginnen Sie drei bis vier Monate vor der Hochzeit mit der Suche. In der Hochzeitssaison in Rheinhessen sind Beratungstermine schnell vergeben. So bleibt genug Zeit für Fertigung, Gravur und Anpassungen. Schon vorab stöbern? Im <a href="/trauringkonfigurator">Trauringkonfigurator</a> stellen Sie Ihr Wunschpaar zusammen.',
+        ],
+      },
+    ],
+  },
+];
+
+const columns = [
+  {
+    image: '/assets/img/trauringe-gerstner-etui-bingen.webp',
+    alt: 'Trauringe im Etui, Eheringe mit Beratung für Paare aus Gau-Algesheim beim Juwelier Fein',
+    title: 'Ringgröße, Breite und Profil – so sitzt Ihr Ehering perfekt',
+    paragraphs: [
+      'Damit Ihr Trauring weder drückt noch rutscht, ermitteln wir die Ringgröße mit Messringen in der Breite Ihres Wunschmodells. Am besten messen wir am Nachmittag, wenn die Finger ihren normalen Umfang haben.',
+      'Schmale Eheringe ab 3 mm wirken filigran, breite Modelle ab 6 mm markant. Bei breiten Ringen empfehlen wir oft eine halbe Größe mehr. Ein Komfortprofil mit gewölbter Innenseite trägt sich spürbar angenehmer.',
+    ],
+  },
+  {
+    image: '/assets/img/ringe-glitzer-juwelier-bingen.webp',
+    alt: 'Funkelnde Ringe mit Brillanten, Trauringe mit Gravur für Paare aus Gau-Algesheim',
+    title: 'Oberfläche, Brillanten und Gravur',
+    paragraphs: [
+      'Hochglanzpoliert, seidenmatt, eismatt, gebürstet oder mit Hammerschlag: Die Oberfläche prägt den Charakter Ihrer Eheringe. Viele Paare wählen für die Braut einen Ring mit einem oder mehreren Brillanten, während der Herrenring schlicht bleibt.',
+      'Mit der Gravur machen Sie Ihre Trauringe einzigartig, zum Beispiel mit Namen, Hochzeitsdatum, den Koordinaten Ihres Lieblingsorts, Ihrer Handschrift oder Ihrem Fingerabdruck.',
+    ],
+  },
+];
+
+const seoColumns = [
+  {
+    blocks: [
+      {
+        title: 'Gold, Platin oder Palladium – das richtige Material für Ihre Trauringe',
+        paragraphs: [
+          'Ihr Ehering begleitet Sie jeden Tag. Das Material bestimmt, wie er aussieht, wie schwer er ist und was er kostet:',
+          `<ul>
+            <li><strong>Gelbgold:</strong> traditionell und warm im Ton, meist als 585 Gold (58,5 % Feingold) oder 750 Gold (75 % Feingold).</li>
+            <li><strong>Weißgold:</strong> hell, modern und der schönste Rahmen für Brillanten und Diamanten.</li>
+            <li><strong>Roségold:</strong> ein sanfter Rotton, romantisch und passend zu den Weinbergen Rheinhessens.</li>
+            <li><strong>Platin:</strong> das edelste Metall für Eheringe, schwer, hautfreundlich und dauerhaft farbecht.</li>
+            <li><strong>Palladium:</strong> ähnlich weiß wie Platin, aber leichter und preiswerter.</li>
+            <li><strong>Bicolor und Tricolor:</strong> zwei oder drei Goldfarben in einem Ring für Paare mit unterschiedlichem Geschmack.</li>
+          </ul>`,
+        ],
+      },
+    ],
+  },
+  {
+    blocks: [
+      {
+        title: 'Was kosten Trauringe?',
+        paragraphs: [
+          'Der Preis Ihrer Trauringe ergibt sich aus Material, Feingehalt, Breite, Stärke und Steinbesatz. Schmale Eheringe in 585 Gold sind schon mit kleinerem Budget möglich, breite Platinringe mit Brillanten kosten deutlich mehr.',
+          'Bei uns erhalten Sie einen transparenten Paarpreis, auf Wunsch inklusive Gravur. Altgold, etwa Erbstücke oder alten Schmuck, rechnen wir gern an.',
+        ],
+      },
+    ],
+  },
+];
+
+const faq = [
+  {
+    question: 'Wie weit ist es von Gau-Algesheim zu Ihnen?',
+    answer: 'Unser Geschäft in der Basilikastraße 30, 55411 Bingen am Rhein erreichen Sie von Gau-Algesheim in rund 15 Minuten mit dem Auto oder mit der Bahn ab dem Bahnhof Gau-Algesheim. Parken im City Center Bingen ist für die Dauer Ihres Besuchs kostenlos. Öffnungszeiten: Mo, Di, Do, Fr 10:00–17:30 Uhr, Mi und Sa 10:00–14:00 Uhr.',
+  },
+  {
+    question: 'Wann sollten wir unsere Eheringe kaufen?',
+    answer: 'Drei bis vier Monate vor der Hochzeit sind ideal, bei individuellen Wünschen etwas früher.',
+  },
+  {
+    question: 'Kann man Trauringe später anpassen lassen?',
+    answer: 'Viele Modelle lassen sich um ein bis zwei Größen ändern. Bei rundum besetzten Ringen ist das nur eingeschränkt möglich. Wir sagen Ihnen vorher, was geht.',
+  },
+  {
+    question: 'Müssen Ehering und Verlobungsring zusammenpassen?',
+    answer: 'Nein. Wenn Sie beide Ringe zusammen tragen möchten, stimmen wir Material, Farbe und Breite von <a href="/verlobungsringe-gau-algesheim">Verlobungsring</a> und Trauring aufeinander ab.',
+  },
+  {
+    question: 'Können wir eigenes Gold verwenden?',
+    answer: 'Ja, Altgold rechnen wir gern auf den Preis Ihrer Trauringe an. Mehr dazu bei unserem <a href="/produkte/goldankauf">Goldankauf</a>.',
+  },
+];
+
+---
+<Base
+  title="Trauringe & Eheringe für Gau-Algesheim | Juwelier Fein"
+  description="Trauringe für Paare aus Gau-Algesheim: Eheringe in Gold, Platin & Palladium, Gravur und Beratung in Bingen, ca. 15 Min. entfernt. Jetzt Termin buchen!"
+>
+  <PageHero
+    kicker="Ihr Juwelier in Bingen für Paare aus Gau-Algesheim"
+    title="Trauringe & Eheringe für Gau-Algesheim"
+    text="Der Termin steht, die Location ist gebucht. Jetzt fehlen nur noch die Ringe, die Sie ein Leben lang begleiten. Bei Juwelier Fein in Bingen, rund 15 Minuten von Gau-Algesheim entfernt, finden Sie Trauringe, die zu Ihnen passen: zeitlose Eheringe in Gelbgold, moderne Modelle in Weißgold oder Platin und Damenringe mit funkelndem Brillant. Wir beraten Sie ohne Zeitdruck, messen Ihre Ringgröße genau und begleiten Sie bis zur fertigen Gravur."
+    buttonLabel="Termin vereinbaren"
+    buttonHref="/kontakt"
+    image="/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp"
+    slides={['/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp']}
+    imagePosition="20% center"
+    imageLabel="Weinberge in Rheinhessen, Trauringe und Eheringe für Brautpaare aus Gau-Algesheim"
+  >
+    <RatingBadge />
+  </PageHero>
+
+  <RingSlider text="Ein kleiner Einblick in unsere Kollektion. Die ganze Auswahl zeigen wir Ihnen gern bei einem Besuch in unserer Filiale." />
+
+  <SplitFeature
+    kicker="Gau-Algesheim &amp; Laurenziberg"
+    title="Eheringe für Paare aus Gau-Algesheim – kurze Wege, ehrliche Beratung"
+    text={`Von Gau-Algesheim sind Sie in rund 15 Minuten bei uns in Bingen. Statt Trauringe online nach Fotos auszusuchen, probieren Sie bei uns verschiedene Breiten, Profile und Oberflächen direkt am Finger an. So spüren Sie sofort, welcher Ehering sich richtig anfühlt.<br><br>Auch nach der Hochzeit sind wir für Sie da: Größenänderung, Reinigung oder eine nachträgliche Gravur erledigen wir schnell und unkompliziert.`}
+    image="/assets/img/goldene-eheringe-seide-juwelier-bingen.webp"
+    alt="Goldene Eheringe auf Seide, Trauringe und Eheringe für Paare aus Gau-Algesheim"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <FeatureCards
+    titleBefore="In vier Schritten zu Ihren"
+    titleHighlight="Trauringen"
+    intro="Von der ersten Idee bis zur fertigen Gravur begleiten wir Sie persönlich."
+    items={steps}
+  />
+
+  <SplitFeature
+    kicker="Marktplatz, Schloss Ardeck &amp; Laurenziberg"
+    title="Trauringe für Gau-Algesheim und Rheinhessen"
+    text={regionText}
+    image="/assets/img/brautpaar-hochzeit-trauringe-bingen.webp"
+    alt="Brautpaar auf dem Weg zur Trauung, Trauringe und Eheringe für Paare aus Gau-Algesheim"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={regionColumns} />
+
+  <SeoTextColumns columns={seoColumns} />
+
+  <TextColumns items={columns} />
+
+  <Faq heading="Häufige Fragen von Paaren aus Gau-Algesheim" items={faq} />
+
+  <SeoTextColumns
+    columns={[
+      {
+        blocks: [
+          {
+            title: 'Jetzt Beratung für Ihre Trauringe vereinbaren',
+            paragraphs: [
+              'Entdecken Sie unsere Auswahl an <a href="/produkte/ringe">Trauringen und Eheringen</a> und lassen Sie sich persönlich beraten. Wir freuen uns auf Ihren Besuch in Bingen und darauf, mit Ihnen die Ringe zu finden, die Sie ein Leben lang begleiten, ob Feier auf Schloss Ardeck, Fotos auf dem Laurenziberg oder Jawort im Standesamt.',
+            ],
+          },
+        ],
+      },
+      {
+        blocks: [
+          {
+            title: 'So finden Sie uns',
+            paragraphs: [
+              'Juwelier Fein, Basilikastraße 30, 55411 Bingen am Rhein. Telefon: <a href="tel:+4967213087840">06721 3087840</a>. Oder <a href="/kontakt">vereinbaren Sie online einen Termin</a>.',
+            ],
+          },
+        ],
+      },
+    ]}
+  />
+
+  <ContactBanner text="Jetzt Beratungstermin vereinbaren." buttonLabel="Jetzt Termin vereinbaren" />
+
+  <Reviews />
+</Base>
