@@ -1,0 +1,226 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RatingBadge from '../components/RatingBadge.astro';
+import RingSlider from '../components/RingSlider.astro';
+import SplitFeature from '../components/SplitFeature.astro';
+import FeatureCards from '../components/FeatureCards.astro';
+import TextColumns from '../components/TextColumns.astro';
+import SeoTextColumns from '../components/SeoTextColumns.astro';
+import Faq from '../components/Faq.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import Reviews from '../components/Reviews.astro';
+
+const steps = [
+  {
+    icon: 'angebot',
+    title: '1. Termin vereinbaren',
+    text: 'Buchen Sie online oder telefonisch Ihren Beratungstermin, diskret und gern auch an einem Samstagvormittag.',
+  },
+  {
+    icon: 'diamant',
+    title: '2. Beratung',
+    text: 'Wir zeigen Ihnen Diamanten, Fassungen und Modelle und besprechen Ihr Budget.',
+  },
+  {
+    icon: 'fassung',
+    title: '3. Fertigung',
+    text: 'Ihr Diamantring wird nach Ihren Vorstellungen gefertigt. Die Lieferzeit nennen wir Ihnen bei der Beratung.',
+  },
+  {
+    icon: 'groesse',
+    title: '4. Abholung',
+    text: 'Sie erhalten Ihren Ring im edlen Etui, bereit für den großen Moment.',
+  },
+];
+
+const regionText = `Gau-Algesheim hat viele schöne Plätze für die große Frage: den Laurenziberg mit seiner Wallfahrtskirche und dem weiten Blick über Rheinhessen bis in den Rheingau, den historischen Marktplatz mit dem barocken Rathaus oder den Hof von Schloss Ardeck. Auch ein Spaziergang durch die Weinberge bei Sonnenuntergang oder ein Abend in einer Straußwirtschaft sind der passende Rahmen. Den Antragsring für diesen Moment finden Sie bei uns in Bingen.<br><br>Zu uns kommen Kunden aus Gau-Algesheim und dem Stadtteil Laurenziberg und aus der ganzen Verbandsgemeinde, also aus Appenheim, Bubenheim, Engelstadt, Nieder-Hilbersheim, Ober-Hilbersheim und Schwabenheim. Auch aus dem übrigen Landkreis Mainz-Bingen kommen sie zu uns.`;
+
+const diamondColumns = [
+  {
+    blocks: [
+      {
+        title: 'Der Diamant – das Herz Ihres Verlobungsrings',
+        paragraphs: [
+          'Bei einem Diamantring entscheiden die sogenannten 4C über Schönheit und Wert des Steins:',
+          `<ul>
+            <li><strong>Carat (Karat):</strong> das Gewicht des Diamanten. Am häufigsten gewählt werden Diamanten zwischen 0,20 und 1,00 ct.</li>
+            <li><strong>Cut (Schliff):</strong> bestimmt, wie stark der Stein funkelt. Neben dem klassischen Brillantschliff sind Oval-, Kissen-, Smaragd- und Tropfenschliff gefragt.</li>
+            <li><strong>Color (Farbe):</strong> Je farbloser der Diamant, desto seltener und wertvoller ist er.</li>
+            <li><strong>Clarity (Reinheit):</strong> gibt an, wie viele natürliche Einschlüsse ein Diamant hat.</li>
+          </ul>`,
+          'Zu größeren Steinen erhalten Sie ein Zertifikat, zum Beispiel von GIA, HRD oder IGI. Wer eine Alternative sucht, findet bei uns auch Labordiamanten sowie Farbedelsteine wie Saphir, Rubin oder Smaragd.',
+        ],
+      },
+    ],
+  },
+  {
+    blocks: [
+      {
+        title: 'Fassung und Material – so wird Ihr Diamantring einzigartig',
+        paragraphs: [
+          'Die Fassung hält den Stein und prägt den Stil Ihres Rings. Die Krappenfassung lässt viel Licht an den Brillanten und bringt ihn besonders zum Funkeln. Die Zargenfassung umschließt den Stein und schützt ihn im Alltag. Beim Halo-Ring umrahmen kleine Diamanten den Hauptstein, ein Memoire-Ring ist rundum mit Steinen besetzt.',
+          'Beim Material haben Sie die Wahl:',
+          `<ul>
+            <li><strong>Weißgold:</strong> der beliebteste Rahmen für Diamanten, modern und elegant.</li>
+            <li><strong>Gelbgold:</strong> warm und klassisch, in 585 oder 750 Gold.</li>
+            <li><strong>Roségold:</strong> zart und romantisch, passend zu einem Antrag in den rheinhessischen Weinbergen.</li>
+            <li><strong>Platin:</strong> besonders edel, hautverträglich und langlebig.</li>
+          </ul>`,
+        ],
+      },
+    ],
+  },
+];
+
+const columns = [
+  {
+    image: '/assets/img/verlobungsring-haende-paar-bingen.webp',
+    alt: 'Paar hält sich an den Händen, Verlobungsring für den Heiratsantrag in Gau-Algesheim',
+    title: 'Die richtige Ringgröße – auch für den Überraschungs\u00ADantrag',
+    paragraphs: [
+      'Ihr Heiratsantrag soll eine Überraschung bleiben? Leihen Sie sich unauffällig einen Ring aus, den Ihr Partner oder Ihre Partnerin am Ringfinger trägt, und bringen Sie ihn zu uns. Wir ermitteln die Ringgröße in wenigen Sekunden.',
+      'Alternativ können Sie den Ring nach dem Antrag kostenlos anpassen lassen. So sitzt der Ring am großen Tag und danach perfekt.',
+    ],
+  },
+  {
+    image: '/assets/img/verlobungsring-solitaer-rosegold-bingen.webp',
+    alt: 'Solitärring in Roségold, Verlobungsring kaufen für Paare aus Gau-Algesheim',
+    title: 'Was kostet ein Verlobungsring?',
+    paragraphs: [
+      'Der Preis eines Antragsrings hängt vor allem vom Diamanten ab, also von Karat, Schliff, Farbe und Reinheit. Dazu kommen Material und Fassung. Ein feiner Solitärring in 585 Weißgold ist schon mit kleinerem Budget erhältlich, ein Platinring mit einem Diamanten von einem Karat kostet deutlich mehr.',
+      'In der Beratung zeigen wir Ihnen Verlobungsringe für jedes Budget und erklären transparent, wofür Sie bezahlen. Altgold nehmen wir gern in Zahlung.',
+    ],
+  },
+];
+
+const infoColumns = [
+  {
+    blocks: [
+      {
+        title: 'So kommen Sie aus Gau-Algesheim zu uns nach Bingen',
+        paragraphs: [
+          'Aus Gau-Algesheim sind Sie mit dem Auto in rund 15 Minuten bei uns in Bingen. Mit der Bahn fahren Sie ab dem Bahnhof Gau-Algesheim in wenigen Minuten bis Bingen. Parken Sie im City Center Bingen: Für die Dauer Ihres Besuchs ist das Parken kostenlos, denn wir übernehmen die Kosten – bringen Sie einfach Ihr Parkticket mit.',
+        ],
+      },
+    ],
+  },
+  {
+    blocks: [
+      {
+        title: 'Unser Tipp',
+        paragraphs: [
+          'Planen Sie für einen individuell gefertigten Antragsring etwas Vorlauf ein. Und wenn nach dem Ja die Hochzeit ansteht, finden Sie bei uns auch die passenden <a href="/produkte/ringe">Trauringe und Eheringe</a>, abgestimmt auf Ihren Verlobungsring.',
+        ],
+      },
+    ],
+  },
+];
+
+const faq = [
+  {
+    question: 'Wie weit ist es von Gau-Algesheim zu Ihnen?',
+    answer: 'Unser Geschäft in der Basilikastraße 30, 55411 Bingen am Rhein erreichen Sie von Gau-Algesheim in rund 15 Minuten mit dem Auto oder mit der Bahn ab dem Bahnhof Gau-Algesheim. Parken im City Center Bingen ist für die Dauer Ihres Besuchs kostenlos. Öffnungszeiten: Mo, Di, Do, Fr 10:00–17:30 Uhr, Mi und Sa 10:00–14:00 Uhr.',
+  },
+  {
+    question: 'An welcher Hand trägt man den Verlobungsring?',
+    answer: 'In Deutschland meist links am Ringfinger. Der Ehering wird nach der Hochzeit in der Regel rechts getragen. Manche tragen später beide Ringe an einer Hand.',
+  },
+  {
+    question: 'Wie viel sollte ein Verlobungsring kosten?',
+    answer: 'Eine feste Regel gibt es nicht. Wichtig ist, dass der Ring zur Person und zu Ihrem Budget passt.',
+  },
+  {
+    question: 'Lässt sich der Verlobungsring später mit dem Ehering kombinieren?',
+    answer: 'Ja. Wir stimmen Breite, Farbe und Form aufeinander ab oder gestalten beide Ringe als Set.',
+  },
+];
+---
+<Base
+  title="Verlobungsringe für Gau-Algesheim | Diamantringe vom Juwelier Fein"
+  description="Verlobungsring für Ihren Antrag in Gau-Algesheim: Solitärringe mit Brillant, zertifizierte Diamanten, diskrete Beratung in Bingen, ca. 15 Min. entfernt. Jetzt Termin buchen!"
+>
+  <PageHero
+    kicker="Ihr Juwelier in Bingen für Paare aus Gau-Algesheim"
+    title="Verlobungsringe für Gau-Algesheim"
+    text="Sie haben sich entschieden, jetzt soll auch der Ring stimmen. Bei Juwelier Fein in Bingen, rund 15 Minuten von Gau-Algesheim entfernt, finden Sie Verlobungsringe für Ihren Antrag: klassische Solitärringe mit Brillant, strahlende Halo-Ringe, schlichte Modelle in Gelbgold oder einen ganz persönlichen Antragsring. Wir beraten Sie vertraulich, erklären Ihnen in Ruhe, was einen schönen Diamanten ausmacht, und helfen Ihnen, die Ringgröße unauffällig herauszufinden."
+    buttonLabel="Termin vereinbaren"
+    buttonHref="/kontakt"
+    image="/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp"
+    slides={['/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp']}
+    imagePosition="20% center"
+    imageLabel="Weinberge in Rheinhessen, Verlobungsringe für den Heiratsantrag in Gau-Algesheim"
+  >
+    <RatingBadge />
+  </PageHero>
+
+  <RingSlider
+    set="verlobungsringe"
+    title="Verlobungsringe in Gold, Weißgold & Roségold"
+    text="Ein kleiner Einblick in unsere Kollektion. Die ganze Auswahl zeigen wir Ihnen gern bei einem Besuch in unserer Filiale."
+  />
+
+  <SplitFeature
+    kicker="Gau-Algesheim &amp; Laurenziberg"
+    title="Verlobungsring kaufen – nur 15 Minuten von Gau-Algesheim"
+    text={`Von Gau-Algesheim sind Sie schnell bei uns in Bingen. Hier sehen Sie, wie ein Diamant im echten Licht funkelt, und vergleichen Schliffe und Fassungen nebeneinander. Wir sagen Ihnen ehrlich, welcher Ring zu Ihrem Budget passt.<br><br>Auch nach dem Ja bleiben wir an Ihrer Seite: Wir passen die Größe an, reinigen Ihren Diamantring oder ergänzen eine Gravur.`}
+    image="/assets/img/verlobungsring-antrag-haende-ingelheim.webp"
+    alt="Heiratsantrag mit Verlobungsring – Verlobungsringe für Paare aus Gau-Algesheim"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={diamondColumns} />
+
+  <FeatureCards
+    titleBefore="In vier Schritten zu Ihrem"
+    titleHighlight="Verlobungsring"
+    intro="Von der ersten Idee bis zum großen Moment begleiten wir Sie persönlich und diskret."
+    items={steps}
+  />
+
+  <SplitFeature
+    kicker="Laurenziberg, Marktplatz &amp; Schloss Ardeck"
+    title="Romantische Orte für einen Heiratsantrag in Gau-Algesheim"
+    text={regionText}
+    image="/assets/img/verlobungsring-antrag-ring-anstecken-bingen.webp"
+    alt="Verlobungsring wird angesteckt, Antragsringe für Paare aus Gau-Algesheim und Rheinhessen"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={infoColumns} />
+
+  <TextColumns items={columns} />
+
+  <Faq heading="Häufige Fragen zu Verlobungsringen für Gau-Algesheim" items={faq} />
+
+  <SeoTextColumns
+    columns={[
+      {
+        blocks: [
+          {
+            title: 'Jetzt Beratungstermin vereinbaren',
+            paragraphs: [
+              'Entdecken Sie unsere <a href="/verlobungsring">Verlobungsringe</a> und lassen Sie sich in Bingen persönlich beraten. Wir freuen uns darauf, mit Ihnen den Ring zu finden, der Ihren Antrag unvergesslich macht, ob auf dem Laurenziberg, am Marktplatz oder ganz privat zu Hause.',
+            ],
+          },
+        ],
+      },
+      {
+        blocks: [
+          {
+            title: 'So finden Sie uns',
+            paragraphs: [
+              'Juwelier Fein, Basilikastraße 30, 55411 Bingen am Rhein. Telefon: <a href="tel:+4967213087840">06721 3087840</a>. Oder <a href="/kontakt">vereinbaren Sie online einen Termin</a>.',
+            ],
+          },
+        ],
+      },
+    ]}
+  />
+
+  <ContactBanner text="Jetzt Beratungstermin vereinbaren." buttonLabel="Jetzt Termin vereinbaren" />
+
+  <Reviews />
+</Base>
