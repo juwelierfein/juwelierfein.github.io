@@ -1,0 +1,226 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import RatingBadge from '../components/RatingBadge.astro';
+import RingSlider from '../components/RingSlider.astro';
+import SplitFeature from '../components/SplitFeature.astro';
+import FeatureCards from '../components/FeatureCards.astro';
+import TextColumns from '../components/TextColumns.astro';
+import SeoTextColumns from '../components/SeoTextColumns.astro';
+import Faq from '../components/Faq.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import Reviews from '../components/Reviews.astro';
+
+const steps = [
+  {
+    icon: 'angebot',
+    title: '1. Termin vereinbaren',
+    text: 'Buchen Sie online oder telefonisch Ihren Beratungstermin, diskret und gern auch an einem Samstagvormittag.',
+  },
+  {
+    icon: 'diamant',
+    title: '2. Beratung',
+    text: 'Wir zeigen Ihnen Diamanten, Fassungen und Modelle und besprechen Ihr Budget.',
+  },
+  {
+    icon: 'fassung',
+    title: '3. Fertigung',
+    text: 'Ihr Diamantring wird nach Ihren Vorstellungen gefertigt. Die Lieferzeit nennen wir Ihnen bei der Beratung.',
+  },
+  {
+    icon: 'groesse',
+    title: '4. Abholung',
+    text: 'Sie erhalten Ihren Ring im edlen Etui, bereit für den großen Moment.',
+  },
+];
+
+const regionText = `Rüdesheim am Rhein ist wie geschaffen für die große Frage. Fahren Sie mit der Seilbahn über die Weinberge hinauf zum Niederwalddenkmal und stellen Sie die Frage mit Blick über das Rheintal bis hinüber nach Bingen. Romantisch sind auch ein Abend in der Drosselgasse, eine Wanderung auf dem Rheinsteig, der Blick auf die Burgruine Ehrenfels oder ein Glas Rheingauer Riesling bei Sonnenuntergang am Rheinufer. Wer es ruhiger mag, findet in Assmannshausen, Eibingen, Aulhausen und Presberg stille Plätze zwischen Reben und Wald.<br><br>Den passenden Antragsring für diesen Moment finden Sie bei uns in Bingen, direkt auf der anderen Rheinseite. Zu uns kommen Kunden aus Rüdesheim und dem ganzen Rheingau, etwa aus Geisenheim, Lorch, Oestrich-Winkel und Eltville, und auch aus Wiesbaden.`;
+
+const diamondColumns = [
+  {
+    blocks: [
+      {
+        title: 'Der Diamant – das Herz Ihres Verlobungsrings',
+        paragraphs: [
+          'Bei einem Diamantring entscheiden die sogenannten 4C über Schönheit und Wert des Steins:',
+          `<ul>
+            <li><strong>Carat (Karat):</strong> das Gewicht des Diamanten. Am häufigsten gewählt werden Diamanten zwischen 0,20 und 1,00 ct.</li>
+            <li><strong>Cut (Schliff):</strong> bestimmt, wie stark der Stein funkelt. Neben dem klassischen Brillantschliff sind Oval-, Kissen-, Smaragd- und Tropfenschliff gefragt.</li>
+            <li><strong>Color (Farbe):</strong> Je farbloser der Diamant, desto seltener und wertvoller ist er.</li>
+            <li><strong>Clarity (Reinheit):</strong> gibt an, wie viele natürliche Einschlüsse ein Diamant hat.</li>
+          </ul>`,
+          'Zu größeren Steinen erhalten Sie ein Zertifikat, zum Beispiel von GIA, HRD oder IGI. Wer eine Alternative sucht, findet bei uns auch Labordiamanten sowie Farbedelsteine wie Saphir, Rubin oder Smaragd.',
+        ],
+      },
+    ],
+  },
+  {
+    blocks: [
+      {
+        title: 'Fassung und Material – so wird Ihr Diamantring einzigartig',
+        paragraphs: [
+          'Die Fassung hält den Stein und prägt den Stil Ihres Rings. Die Krappenfassung lässt viel Licht an den Brillanten und bringt ihn besonders zum Funkeln. Die Zargenfassung umschließt den Stein und schützt ihn im Alltag. Beim Halo-Ring umrahmen kleine Diamanten den Hauptstein, ein Memoire-Ring ist rundum mit Steinen besetzt.',
+          'Beim Material haben Sie die Wahl:',
+          `<ul>
+            <li><strong>Weißgold:</strong> der beliebteste Rahmen für Diamanten, modern und elegant.</li>
+            <li><strong>Gelbgold:</strong> warm und klassisch, in 585 oder 750 Gold.</li>
+            <li><strong>Roségold:</strong> zart und romantisch, ideal für einen Ring mit Charakter.</li>
+            <li><strong>Platin:</strong> besonders edel, hautverträglich und langlebig.</li>
+          </ul>`,
+        ],
+      },
+    ],
+  },
+];
+
+const columns = [
+  {
+    image: '/assets/img/verlobungsring-haende-paar-bingen.webp',
+    alt: 'Paar hält sich an den Händen, Verlobungsring für den Heiratsantrag in Rüdesheim',
+    title: 'Die richtige Ringgröße – auch für den Überraschungs\u00ADantrag',
+    paragraphs: [
+      'Ihr Heiratsantrag soll eine Überraschung bleiben? Leihen Sie sich unauffällig einen Ring aus, den Ihr Partner oder Ihre Partnerin am Ringfinger trägt, und bringen Sie ihn zu uns. Wir ermitteln die Ringgröße in wenigen Sekunden.',
+      'Alternativ können Sie den Ring nach dem Antrag kostenlos anpassen lassen. So sitzt der Ring am großen Tag und danach perfekt.',
+    ],
+  },
+  {
+    image: '/assets/img/verlobungsring-solitaer-rosegold-bingen.webp',
+    alt: 'Solitärring in Roségold, Verlobungsring kaufen für Paare aus Rüdesheim',
+    title: 'Was kostet ein Verlobungsring?',
+    paragraphs: [
+      'Der Preis eines Antragsrings hängt vor allem vom Diamanten ab, also von Karat, Schliff, Farbe und Reinheit. Dazu kommen Material und Fassung. Ein feiner Solitärring in 585 Weißgold ist schon mit kleinerem Budget erhältlich, ein Platinring mit einem Diamanten von einem Karat kostet deutlich mehr.',
+      'In der Beratung zeigen wir Ihnen Verlobungsringe für jedes Budget und erklären transparent, wofür Sie bezahlen. Altgold nehmen wir gern in Zahlung.',
+    ],
+  },
+];
+
+const infoColumns = [
+  {
+    blocks: [
+      {
+        title: 'So kommen Sie aus Rüdesheim zu uns nach Bingen',
+        paragraphs: [
+          'Von Rüdesheim am Rhein sind Sie in rund 15 Minuten bei uns: Mit der Fähre setzen Sie in wenigen Minuten nach Bingen über, vom Anleger erreichen Sie unser Geschäft bequem zu Fuß. Mit dem Auto nehmen Sie die Autofähre. Parken Sie im City Center Bingen: Für die Dauer Ihres Besuchs ist das Parken kostenlos, denn wir übernehmen die Kosten – bringen Sie einfach Ihr Parkticket mit.',
+        ],
+      },
+    ],
+  },
+  {
+    blocks: [
+      {
+        title: 'Unser Tipp',
+        paragraphs: [
+          'Planen Sie für einen individuell gefertigten Antragsring etwas Vorlauf ein. Und wenn nach dem Ja die Hochzeit ansteht, finden Sie bei uns auch die passenden <a href="/trauringe-ruedesheim">Trauringe und Eheringe</a>, abgestimmt auf Ihren Verlobungsring.',
+        ],
+      },
+    ],
+  },
+];
+
+const faq = [
+  {
+    question: 'Wie weit ist es von Rüdesheim zu Ihnen?',
+    answer: 'Unser Geschäft in der Basilikastraße 30, 55411 Bingen am Rhein erreichen Sie von Rüdesheim in rund 15 Minuten, am einfachsten mit der Fähre über den Rhein. Parken im City Center Bingen ist für die Dauer Ihres Besuchs kostenlos. Öffnungszeiten: Mo, Di, Do, Fr 10:00–17:30 Uhr, Mi und Sa 10:00–14:00 Uhr.',
+  },
+  {
+    question: 'An welcher Hand trägt man den Verlobungsring?',
+    answer: 'In Deutschland meist links am Ringfinger. Der Ehering wird nach der Hochzeit in der Regel rechts getragen. Manche tragen später beide Ringe an einer Hand.',
+  },
+  {
+    question: 'Wie viel sollte ein Verlobungsring kosten?',
+    answer: 'Eine feste Regel gibt es nicht. Wichtig ist, dass der Ring zur Person und zu Ihrem Budget passt.',
+  },
+  {
+    question: 'Lässt sich der Verlobungsring später mit dem Ehering kombinieren?',
+    answer: 'Ja. Wir stimmen Breite, Farbe und Form aufeinander ab oder gestalten beide Ringe als Set.',
+  },
+];
+---
+<Base
+  title="Verlobungsringe für Rüdesheim am Rhein | Juwelier Fein"
+  description="Verlobungsring für Ihren Antrag in Rüdesheim: Solitärringe mit Brillant, zertifizierte Diamanten, diskrete Beratung in Bingen, nur eine Fähre entfernt. Jetzt Termin buchen!"
+>
+  <PageHero
+    kicker="Ihr Juwelier in Bingen für Paare aus Rüdesheim"
+    title="Verlobungsringe für Rüdesheim am Rhein"
+    text="Der Rhein, die Weinberge, der perfekte Augenblick – und in Ihrer Tasche der Ring, der alles sagt. Bei Juwelier Fein in Bingen, direkt gegenüber von Rüdesheim auf der anderen Rheinseite, finden Sie Verlobungsringe für Ihren Antrag: klassische Solitärringe mit Brillant, glanzvolle Halo-Ringe, feine Modelle in Roségold oder einen ganz persönlichen Antragsring. Wir beraten Sie diskret, erklären Ihnen verständlich, was einen schönen Diamanten ausmacht, und helfen Ihnen, die Ringgröße unbemerkt herauszufinden."
+    buttonLabel="Termin vereinbaren"
+    buttonHref="/kontakt"
+    image="/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp"
+    slides={['/assets/img/eheringe-ingelheim-rheinhessen-weinberge.webp']}
+    imagePosition="20% center"
+    imageLabel="Weinberge am Rhein, Verlobungsringe für den Heiratsantrag in Rüdesheim"
+  >
+    <RatingBadge />
+  </PageHero>
+
+  <RingSlider
+    set="verlobungsringe"
+    title="Verlobungsringe in Gold, Weißgold & Roségold"
+    text="Ein kleiner Einblick in unsere Kollektion. Die ganze Auswahl zeigen wir Ihnen gern bei einem Besuch in unserer Filiale."
+  />
+
+  <SplitFeature
+    kicker="Rüdesheim &amp; Rheingau"
+    title="Verlobungsring kaufen – nur eine Fähre von Rüdesheim entfernt"
+    text={`Von Rüdesheim sind Sie in rund 15 Minuten bei uns in Bingen. Hier erleben Sie, wie ein Diamant im echten Licht funkelt, und vergleichen Schliffe und Fassungen direkt nebeneinander. Wir empfehlen Ihnen ehrlich, welcher Ring zu Ihrem Budget passt.<br><br>Auch nach dem Ja sind wir für Sie da: Wir passen die Größe an, reinigen Ihren Diamantring oder ergänzen eine Gravur.`}
+    image="/assets/img/verlobungsring-antrag-haende-ingelheim.webp"
+    alt="Heiratsantrag mit Verlobungsring – Verlobungsringe für Paare aus Rüdesheim"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={diamondColumns} />
+
+  <FeatureCards
+    titleBefore="In vier Schritten zu Ihrem"
+    titleHighlight="Verlobungsring"
+    intro="Von der ersten Idee bis zum großen Moment begleiten wir Sie persönlich und diskret."
+    items={steps}
+  />
+
+  <SplitFeature
+    kicker="Niederwald, Drosselgasse &amp; Rheinsteig"
+    title="Die schönsten Orte für einen Heiratsantrag in Rüdesheim"
+    text={regionText}
+    image="/assets/img/verlobungsring-antrag-ring-anstecken-bingen.webp"
+    alt="Verlobungsring wird angesteckt, Antragsringe für Paare aus Rüdesheim und dem Rheingau"
+    linkLabel="Beratungstermin vereinbaren"
+    linkHref="/kontakt"
+  />
+
+  <SeoTextColumns columns={infoColumns} />
+
+  <TextColumns items={columns} />
+
+  <Faq heading="Häufige Fragen zu Verlobungsringen für Rüdesheim" items={faq} />
+
+  <SeoTextColumns
+    columns={[
+      {
+        blocks: [
+          {
+            title: 'Jetzt Beratungstermin vereinbaren',
+            paragraphs: [
+              'Entdecken Sie unsere <a href="/verlobungsring">Verlobungsringe</a> und lassen Sie sich in Bingen persönlich beraten. Wir freuen uns darauf, mit Ihnen den Ring zu finden, der Ihren Antrag unvergesslich macht, ob am Niederwalddenkmal, in der Drosselgasse oder ganz privat zu Hause.',
+            ],
+          },
+        ],
+      },
+      {
+        blocks: [
+          {
+            title: 'So finden Sie uns',
+            paragraphs: [
+              'Juwelier Fein, Basilikastraße 30, 55411 Bingen am Rhein. Telefon: <a href="tel:+4967213087840">06721 3087840</a>. Oder <a href="/kontakt">vereinbaren Sie online einen Termin</a>.',
+            ],
+          },
+        ],
+      },
+    ]}
+  />
+
+  <ContactBanner text="Jetzt Beratungstermin vereinbaren." buttonLabel="Jetzt Termin vereinbaren" />
+
+  <Reviews />
+</Base>
